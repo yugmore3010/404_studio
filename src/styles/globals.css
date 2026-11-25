@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Palette Tokens */
+  --color-brand-blue: #2552fc;
+  --color-blue-950: #050b24;
+  --color-blue-900: #0a1a5c;
+  --color-blue-700: #1738c4;
+  --color-blue-300: #8fa8ff;
+  --color-blue-100: #e6ecff;
+
+  --color-cream: #f4f2e8;
+  --color-ink: #0b0f1a;
+  --color-white: #ffffff;
+
+  --color-line-light: rgba(11, 15, 26, 0.14);
+  --color-line-dark: rgba(255, 255, 255, 0.16);
+
+  /* Typography Families */
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-dot: "Doto", ui-monospace, monospace;
+  --font-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Crisp Architectural Radii (0-4px max) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-blue-950);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-blue);
+    color: var(--color-white);
+  }
+
+  /* Accessible keyboard focus indicators on both light and dark surfaces */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 3px;
+  }
+
+  [data-surface="dark"] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-blue-300);
+  }
+}
+
+/* Signature Gradient Ambient Drift — opt-in only when motion is permitted */
+@keyframes glow-drift {
+  0% {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-1.5%, -3%, 0) scale(0.97);
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+}
+
+@keyframes glow-drift-secondary {
+  0% {
+    transform: translate3d(2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 2.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(2%, -1%, 0) scale(1);
+  }
+}
+
+.gradient-glow-primary {
+  will-change: transform;
+}
+
+.gradient-glow-secondary {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gradient-glow-primary {
+    animation: glow-drift 24s ease-in-out infinite;
+  }
+  .gradient-glow-secondary {
+    animation: glow-drift-secondary 29s ease-in-out infinite;
+  }
+}
+
+/* Faint 1px grid pattern fading toward edges */
+.gradient-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+}
+
+/* Ruled Box System: collapsed adjacent borders inside BoxGrid */
+.box-grid {
+  display: grid;
+  border-top: 1px solid var(--box-grid-line, var(--color-line-light));
+  border-left: 1px solid var(--box-grid-line, var(--color-line-light));
+}
+
+.box-grid[data-tone="dark"] {
+  --box-grid-line: var(--color-line-dark);
+}
+
+.box-grid[data-tone="light"] {
+  --box-grid-line: var(--color-line-light);
+}
+
+.box-grid > .ruled-box,
+.box-grid > * > .ruled-box {
+  border-top: 0;
+  border-left: 0;
+  border-right: 1px solid var(--box-grid-line, var(--color-line-light));
+  border-bottom: 1px solid var(--box-grid-line, var(--color-line-light));
+}
+
+/* Reveal hover actions on focus-within and touch devices */
+.ruled-box-arrow {
+  opacity: 0;
+  transform: translate3d(-4px, 0, 0);
+  transition:
+    opacity 180ms var(--ease-editorial),
+    transform 180ms var(--ease-editorial),
+    color 180ms ease-out;
+}
+
+.ruled-box-interactive:hover .ruled-box-arrow,
+.ruled-box-interactive:focus-within .ruled-box-arrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: none) {
+  .ruled-box-arrow {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruled-box-arrow {
+    transform: none;
+    transition: opacity 150ms ease-out, color 150ms ease-out;
+  }
+  .ruled-box-interactive:hover .ruled-box-arrow,
+  .ruled-box-interactive:focus-within .ruled-box-arrow {
+    transform: none;
+  }
+}
+
+/* Selected Work Horizontal Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track[data-playing="true"] {
+    animation: marquee-scroll 42s linear infinite;
+  }
+
+  .marquee-viewport:hover .marquee-track[data-playing="true"],
+  .marquee-viewport:focus-within .marquee-track[data-playing="true"] {
+    animation-play-state: paused;
+  }
+}
