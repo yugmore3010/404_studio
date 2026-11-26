@@ -576,7 +576,7 @@ export function StyleguidePage() {
             </Reveal>
           </div>
 
-          <BoxGrid cols={3} tone="dark">
+          <BoxGrid cols={2} tone="dark">
             {SITE_CONTENT.team.map((member, idx) => (
               <Reveal key={member.index} index={idx}>
                 <Box

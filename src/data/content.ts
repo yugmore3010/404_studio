@@ -61,11 +61,41 @@ export interface CapabilityPlaceholder {
   icon: CapabilityIconName;
 }
 
+export interface HomeStatItem {
+  index: string;
+  label: string;
+  target: number;
+  suffix?: string;
+  padZero?: boolean;
+  detail: string;
+}
+
+export interface ProcessStepItem {
+  index: string;
+  stepTag: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  index: string;
+  question: string;
+  answer: string;
+}
+
+export interface TeamMemberSocial {
+  platform: "github" | "x" | "linkedin";
+  href: string;
+}
+
 export interface TeamMemberPlaceholder {
   index: string;
   name: string;
   role: string;
   focus: string;
+  initials: string;
+  portraitSeed: "a" | "b" | "c" | "d";
+  socials: TeamMemberSocial[];
 }
 
 export interface StatPlaceholder {
@@ -219,6 +249,145 @@ export const SITE_CONTENT = {
         },
       ] satisfies CapabilityPlaceholder[],
     },
+    statsBand: {
+      index: "04",
+      eyebrow: "telemetry",
+      headlineLight: "Measured",
+      headlineBold: "Output",
+      items: [
+        {
+          index: "01",
+          label: "projects",
+          target: 24,
+          suffix: "+",
+          detail: "Flagship sites, product builds, and design systems shipped.",
+        },
+        {
+          index: "02",
+          label: "collaborators",
+          target: 14,
+          detail: "Specialist writers, 3D artists, and engineers in our network.",
+        },
+        {
+          index: "03",
+          label: "clients",
+          target: 18,
+          detail: "Seed-to-Series B startups and independent research labs.",
+        },
+        {
+          index: "04",
+          label: "years",
+          target: 3,
+          padZero: true,
+          suffix: "+",
+          detail: "Focused studio practice across North America and Europe.",
+        },
+      ] satisfies HomeStatItem[],
+    },
+    teamPreview: {
+      index: "05",
+      eyebrow: "makers",
+      headlineLight: "Built by",
+      headlineBold: "Principals",
+      subtext:
+        "Four senior partners working hands-on from first wireframe to production deploy.",
+      ctaLabel: "Meet the full team",
+      ctaTo: "/team",
+    },
+    process: {
+      index: "06",
+      eyebrow: "process",
+      headlineLight: "Step 01",
+      headlineBold: "to Step 05",
+      subtext:
+        "A disciplined five-stage cadence engineered to keep scope sharp and momentum continuous.",
+      steps: [
+        {
+          index: "01",
+          stepTag: "step 01",
+          title: "Discovery",
+          description:
+            "Audit product goals, technical constraints, and audience positioning before drawing a grid.",
+        },
+        {
+          index: "02",
+          stepTag: "step 02",
+          title: "Design",
+          description:
+            "Establish typographic hierarchy, interactive prototypes, and tokenized UI foundations.",
+        },
+        {
+          index: "03",
+          stepTag: "step 03",
+          title: "Build",
+          description:
+            "Implement clean React + TypeScript components with strict accessibility and motion budgets.",
+        },
+        {
+          index: "04",
+          stepTag: "step 04",
+          title: "Launch",
+          description:
+            "Run cross-viewport QA, Core Web Vitals tuning, and seamless edge deployment.",
+        },
+        {
+          index: "05",
+          stepTag: "step 05",
+          title: "Support",
+          description:
+            "Iterate on live telemetry, ship new modules, and train internal product teams.",
+        },
+      ] satisfies ProcessStepItem[],
+    },
+    faq: {
+      index: "07",
+      eyebrow: "faq",
+      headlineLight: "Working",
+      headlineBold: "Questions",
+      subtext:
+        "Clear answers on timelines, team structure, and how we collaborate with existing engineering orgs.",
+      items: [
+        {
+          index: "01",
+          question: "What does a typical engagement timeline look like?",
+          answer:
+            "Marketing flagships and design systems typically ship in 5 to 8 weeks. Full product frontends or multi-surface platforms run 8 to 14 weeks with weekly live staging previews.",
+        },
+        {
+          index: "02",
+          question: "Who will actually work on our project day to day?",
+          answer:
+            "You work directly with the four principals listed on this site—never handed off to junior account layers. Every sprint includes direct Slack access and weekly working demos.",
+        },
+        {
+          index: "03",
+          question: "Do you handle both visual design and production frontend code?",
+          answer:
+            "Yes. Our value comes from unifying art direction and engineering under one roof so typography, motion timing, and accessibility survive intact into production.",
+        },
+        {
+          index: "04",
+          question: "Can you integrate into our existing React or TypeScript codebase?",
+          answer:
+            "Routinely. We work via pull requests inside your repository, align with your CI/CD and linting rules, and leave clean documentation for your internal team.",
+        },
+        {
+          index: "05",
+          question: "How are engagements structured and priced?",
+          answer:
+            "We offer fixed-scope sprint packages for defined launches or monthly embedded retainers for evolving product teams. Reach out with your target window for a concise breakdown.",
+        },
+      ] satisfies FaqItem[],
+    },
+    ctaBand: {
+      index: "08",
+      eyebrow: "start a build",
+      headlineLight: "Have a system",
+      headlineBold: "worth engineering?",
+      subtext:
+        "Tell us what you are shipping next. We reply within one business day with availability and an honest scope.",
+      chatLabel: "Prefer to chat?",
+    },
   },
   footer: {
     heading: "Ready to engineer what comes next?",
@@ -346,18 +515,49 @@ export const SITE_CONTENT = {
       name: "Member One",
       role: "Principal Creative Technologist",
       focus: "Architecture, WebGL, Design Systems",
+      initials: "M1",
+      portraitSeed: "a",
+      socials: [
+        { platform: "github", href: "https://github.com" },
+        { platform: "x", href: "https://x.com" },
+        { platform: "linkedin", href: "https://linkedin.com" },
+      ],
     },
     {
       index: "02",
       name: "Member Two",
       role: "Art Director & Typography Lead",
       focus: "Editorial Grids, Brand Systems, Motion",
+      initials: "M2",
+      portraitSeed: "b",
+      socials: [
+        { platform: "x", href: "https://x.com" },
+        { platform: "linkedin", href: "https://linkedin.com" },
+      ],
     },
     {
       index: "03",
       name: "Member Three",
       role: "Staff Frontend Engineer",
       focus: "Performance, Accessibility, React",
+      initials: "M3",
+      portraitSeed: "c",
+      socials: [
+        { platform: "github", href: "https://github.com" },
+        { platform: "linkedin", href: "https://linkedin.com" },
+      ],
+    },
+    {
+      index: "04",
+      name: "Member Four",
+      role: "Design Engineer & AI Systems",
+      focus: "Interactive Prototypes, LLM Tooling",
+      initials: "M4",
+      portraitSeed: "d",
+      socials: [
+        { platform: "github", href: "https://github.com" },
+        { platform: "x", href: "https://x.com" },
+      ],
     },
   ] satisfies TeamMemberPlaceholder[],
   styleguide: {
