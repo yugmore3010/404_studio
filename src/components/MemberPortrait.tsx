@@ -42,7 +42,9 @@ export function MemberPortrait({
                 ? "radial-gradient(circle at 65% 30%, var(--color-blue-300) 0%, var(--color-brand-blue) 42%, var(--color-blue-950) 92%)"
                 : member.portraitSeed === "c"
                   ? "radial-gradient(circle at 35% 40%, var(--color-brand-blue) 0%, var(--color-blue-700) 48%, var(--color-blue-950) 95%)"
-                  : "radial-gradient(circle at 50% 65%, var(--color-brand-blue) 0%, var(--color-blue-900) 55%, var(--color-blue-950) 100%)",
+                  : member.portraitSeed === "d"
+                    ? "radial-gradient(circle at 50% 65%, var(--color-brand-blue) 0%, var(--color-blue-900) 55%, var(--color-blue-950) 100%)"
+                    : "radial-gradient(circle at 30% 65%, var(--color-blue-300) 0%, var(--color-brand-blue) 45%, var(--color-blue-950) 96%)",
         }}
       />
 

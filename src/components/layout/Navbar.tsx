@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { AGENCY_NAME, SITE_CONTENT } from "@/data/content";
+import { SITE_CONTENT } from "@/data/content";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/Button";
+import { Wordmark } from "@/components/ui/Wordmark";
 import { Container } from "./Container";
 
 interface NavbarProps {
@@ -73,16 +74,10 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
           guides={true}
           innerClassName="flex h-16 items-center justify-between px-4 sm:px-6"
         >
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.08em] transition-colors duration-150 hover:text-blue-300"
-          >
-            <span
-              aria-hidden="true"
-              className="inline-block h-2 w-2 bg-brand-blue"
-            />
-            <span>{AGENCY_NAME}</span>
-          </Link>
+          <Wordmark
+            variant="button"
+            transparentOverHero={isDarkSurface && !scrolled}
+          />
 
           {/* Desktop Navigation */}
           <nav
@@ -130,7 +125,7 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
               aria-controls="mobile-navigation-drawer"
               onClick={() => setMobileOpen((prev) => !prev)}
               className={cn(
-                "inline-flex h-9 w-9 items-center justify-center rounded-xs border transition-colors duration-150 md:hidden cursor-pointer",
+                "inline-flex h-11 w-11 items-center justify-center rounded-xs border transition-colors duration-150 md:hidden cursor-pointer",
                 isDarkSurface
                   ? "border-line-dark text-white hover:border-brand-blue"
                   : "border-line-light text-ink hover:border-brand-blue",
@@ -167,23 +162,16 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
                 tone="dark"
                 innerClassName="flex h-16 items-center justify-between px-4"
               >
-                <Link
-                  to="/"
+                <Wordmark
+                  variant="button"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-2 w-2 bg-brand-blue"
-                  />
-                  <span>{AGENCY_NAME}</span>
-                </Link>
+                />
 
                 <button
                   type="button"
                   aria-label="Close menu"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xs border border-line-dark text-white hover:border-brand-blue cursor-pointer"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-line-dark text-white hover:border-brand-blue cursor-pointer"
                 >
                   <X aria-hidden="true" className="h-4 w-4" />
                 </button>

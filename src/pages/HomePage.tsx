@@ -478,9 +478,22 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          <BoxGrid cols={4} tone="light">
+          {/* 5 equal columns on >=1280px, 3+2 stretched on tablet, 1 column on mobile */}
+          <div
+            data-tone="light"
+            className="box-grid grid-cols-1 sm:grid-cols-6 xl:grid-cols-5"
+          >
             {SITE_CONTENT.team.map((member, idx) => (
-              <Reveal key={member.index} index={idx} className="h-full">
+              <Reveal
+                key={member.id}
+                index={idx}
+                className={cn(
+                  "h-full",
+                  idx < 3
+                    ? "sm:col-span-2 xl:col-span-1"
+                    : "sm:col-span-3 xl:col-span-1",
+                )}
+              >
                 <Box
                   as="article"
                   tone="light"
@@ -492,7 +505,7 @@ export function HomePage() {
                 >
                   <div>
                     <MemberPortrait member={member} className="mb-6" />
-                    <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-ink">
+                    <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-ink xl:text-xl">
                       {member.name}
                     </h3>
                     <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-brand-blue">
@@ -510,7 +523,7 @@ export function HomePage() {
                 </Box>
               </Reveal>
             ))}
-          </BoxGrid>
+          </div>
         </Container>
       </section>
 

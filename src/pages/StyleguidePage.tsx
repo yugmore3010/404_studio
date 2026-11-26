@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
-import { SITE_CONTENT } from "@/data/content";
+import { Wordmark } from "@/components/ui/Wordmark";
+import { AGENCY_NAME, SITE_CONTENT } from "@/data/content";
 
 interface ColorTokenSpec {
   name: string;
@@ -434,6 +435,19 @@ export function StyleguidePage() {
 
                 <div className="border-t border-line-light pt-6">
                   <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink/55">
+                    Wordmark Button &amp; Plain (font-brand)
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Wordmark variant="button" />
+                    <span className="inline-flex items-center justify-center rounded-xs border border-brand-blue bg-white px-3.5 py-2 font-brand text-sm font-bold tracking-[-0.02em] text-brand-blue">
+                      {AGENCY_NAME} (Hover)
+                    </span>
+                    <Wordmark variant="plain" />
+                  </div>
+                </div>
+
+                <div className="border-t border-line-light pt-6">
+                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink/55">
                     Tag variants
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
@@ -482,6 +496,18 @@ export function StyleguidePage() {
                     <Button variant="ghost" tone="dark" size="md" withArrow>
                       Ghost Dark
                     </Button>
+                  </div>
+                </div>
+
+                <div className="border-t border-line-dark pt-6">
+                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60">
+                    Wordmark on Transparent Hero (Default + Hover)
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Wordmark variant="button" transparentOverHero />
+                    <span className="inline-flex items-center justify-center rounded-xs border border-brand-blue bg-white px-3.5 py-2 font-brand text-sm font-bold tracking-[-0.02em] text-brand-blue">
+                      {AGENCY_NAME} (Hover)
+                    </span>
                   </div>
                 </div>
 
@@ -577,7 +603,7 @@ export function StyleguidePage() {
           </div>
 
           <BoxGrid cols={2} tone="dark">
-            {SITE_CONTENT.team.map((member, idx) => (
+            {SITE_CONTENT.team.slice(0, 4).map((member, idx) => (
               <Reveal key={member.index} index={idx}>
                 <Box
                   tone="dark"

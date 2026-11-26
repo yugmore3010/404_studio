@@ -12,6 +12,7 @@ interface BaseButtonProps {
   tone?: SurfaceTone;
   size?: ButtonSize;
   withArrow?: boolean;
+  typographyClassName?: string;
   children: ReactNode;
   className?: string;
 }
@@ -19,6 +20,8 @@ interface BaseButtonProps {
 type RouterLinkProps = BaseButtonProps & {
   to: string;
   href?: never;
+  "aria-label"?: string;
+  onClick?: () => void;
 };
 
 type ExternalLinkProps = BaseButtonProps &
@@ -36,9 +39,15 @@ type NativeButtonProps = BaseButtonProps &
 export type ButtonProps = RouterLinkProps | ExternalLinkProps | NativeButtonProps;
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "px-3.5 py-2 text-[11px] gap-2",
-  md: "px-5 py-3 text-xs gap-2.5",
-  lg: "px-6 py-3.5 text-xs gap-3",
+  sm: "px-3.5 py-2 gap-2",
+  md: "px-5 py-3 gap-2.5",
+  lg: "px-6 py-3.5 gap-3",
+};
+
+const SIZE_TEXT_CLASSES: Record<ButtonSize, string> = {
+  sm: "text-[11px]",
+  md: "text-xs",
+  lg: "text-xs",
 };
 
 function getVariantClasses(variant: ButtonVariant, tone: SurfaceTone): string {
@@ -64,12 +73,18 @@ export function Button(props: ButtonProps) {
     tone = "light",
     size = "md",
     withArrow = variant !== "ghost" ? true : false,
+    typographyClassName,
     children,
     className,
   } = props;
 
+  const typographyClasses =
+    typographyClassName ??
+    cn("font-mono uppercase tracking-[0.08em] font-medium", SIZE_TEXT_CLASSES[size]);
+
   const sharedClasses = cn(
-    "group inline-flex items-center justify-center rounded-xs font-mono uppercase tracking-[0.08em] font-medium whitespace-nowrap transition-colors duration-200 motion-safe:active:scale-[0.98] cursor-pointer select-none",
+    "group inline-flex items-center justify-center rounded-xs whitespace-nowrap transition-colors duration-200 motion-safe:active:scale-[0.98] cursor-pointer select-none",
+    typographyClasses,
     SIZE_CLASSES[size],
     getVariantClasses(variant, tone),
     className,
@@ -89,7 +104,12 @@ export function Button(props: ButtonProps) {
 
   if ("to" in props && props.to !== undefined) {
     return (
-      <Link to={props.to} className={sharedClasses}>
+      <Link
+        to={props.to}
+        aria-label={props["aria-label"]}
+        onClick={props.onClick}
+        className={sharedClasses}
+      >
         {content}
       </Link>
     );
@@ -101,6 +121,7 @@ export function Button(props: ButtonProps) {
       tone: _t,
       size: _s,
       withArrow: _w,
+      typographyClassName: _tc,
       children: _c,
       className: _cl,
       href,
@@ -118,6 +139,7 @@ export function Button(props: ButtonProps) {
     tone: _t,
     size: _s,
     withArrow: _w,
+    typographyClassName: _tc,
     children: _c,
     className: _cl,
     type = "button",

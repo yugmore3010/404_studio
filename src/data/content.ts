@@ -1,4 +1,4 @@
-export const AGENCY_NAME = "AgencyName";
+export const AGENCY_NAME = "404 Studio";
 
 export interface NavItem {
   number: string;
@@ -101,6 +101,8 @@ export interface TeamMemberSocial {
 }
 
 export interface TeamMemberPlaceholder {
+  id: string;
+  slug: string;
   index: string;
   name: string;
   role: string;
@@ -109,7 +111,7 @@ export interface TeamMemberPlaceholder {
   skills: string[];
   selectedProjectSlugs: string[];
   initials: string;
-  portraitSeed: "a" | "b" | "c" | "d";
+  portraitSeed: "a" | "b" | "c" | "d" | "e";
   socials: TeamMemberSocial[];
 }
 
@@ -154,7 +156,7 @@ export const SITE_CONTENT = {
     tagline: "Digital Systems & Creative Engineering",
     description:
       "An independent creative technology studio crafting resilient web platforms, design systems, and tactile digital products.",
-    email: "hello@agencyname.com",
+    email: "hello@404studio.com",
     whatsapp: "+1 (514) 555-0148",
     whatsappHref: "https://wa.me/15145550148",
     location: "Montreal / Zurich — Remote",
@@ -195,7 +197,7 @@ export const SITE_CONTENT = {
       },
       facts: [
         { text: "12 projects" },
-        { text: "4 makers" },
+        { text: "5 makers" },
         { text: "since 2024" },
         { text: "2 timezones" },
       ] satisfies HeroFact[],
@@ -311,8 +313,9 @@ export const SITE_CONTENT = {
         {
           index: "02",
           label: "collaborators",
-          target: 14,
-          detail: "Specialist writers, 3D artists, and engineers in our network.",
+          target: 5,
+          padZero: true,
+          detail: "Core partners and discipline leads building every release.",
         },
         {
           index: "03",
@@ -336,7 +339,7 @@ export const SITE_CONTENT = {
       headlineLight: "Built by",
       headlineBold: "Principals",
       subtext:
-        "Four senior partners working hands-on from first wireframe to production deploy.",
+        "Five senior partners working hands-on from first wireframe to production deploy.",
       ctaLabel: "Meet the full team",
       ctaTo: "/team",
     },
@@ -403,7 +406,7 @@ export const SITE_CONTENT = {
           index: "02",
           question: "Who will actually work on our project day to day?",
           answer:
-            "You work directly with the four principals listed on this site—never handed off to junior account layers. Every sprint includes direct Slack access and weekly working demos.",
+            "You work directly with the five principals listed on this site—never handed off to junior account layers. Every sprint includes direct Slack access and weekly working demos.",
         },
         {
           index: "03",
@@ -451,10 +454,10 @@ export const SITE_CONTENT = {
       directTitle: "[ direct ]",
     },
     socials: [
-      { label: "GitHub", handle: "@agencyname", href: "https://github.com" },
-      { label: "X / Twitter", handle: "@agencyname", href: "https://x.com" },
-      { label: "LinkedIn", handle: "AgencyName", href: "https://linkedin.com" },
-      { label: "Read.cv", handle: "agencyname", href: "https://read.cv" },
+      { label: "GitHub", handle: "@404studio", href: "https://github.com" },
+      { label: "X / Twitter", handle: "@404studio", href: "https://x.com" },
+      { label: "LinkedIn", handle: AGENCY_NAME, href: "https://linkedin.com" },
+      { label: "Read.cv", handle: "404studio", href: "https://read.cv" },
     ] satisfies SocialLink[],
     legalLine: `© 2026 ${AGENCY_NAME}. All rights reserved. Built with precision.`,
     backToTopLabel: "Back to top",
@@ -471,7 +474,7 @@ export const SITE_CONTENT = {
       detail: "Sub-second interactive loads and strict accessibility compliance.",
     },
     {
-      value: "06",
+      value: "05",
       label: "Senior Specialists",
       detail: "Principal engineers and art directors working directly with clients.",
     },
@@ -486,8 +489,8 @@ export const SITE_CONTENT = {
       category: "web",
       role: "Web Architecture & Telemetry UI",
       year: "2026",
-      maker: "Member One",
-      team: ["Member One", "Member Three"],
+      maker: "Abhishek Yadav",
+      team: ["Abhishek Yadav", "Sanjeev Aluwala"],
       summary:
         "Modular telemetry console and multi-brand flagship engineered for high-frequency logistics operators.",
       metrics: "38% faster task completion",
@@ -537,8 +540,8 @@ export const SITE_CONTENT = {
       category: "design",
       role: "Design System & Configurator UX",
       year: "2026",
-      maker: "Member Two",
-      team: ["Member Two", "Member Four"],
+      maker: "Yug More",
+      team: ["Yug More", "Sangram Ghorpade"],
       summary:
         "Editorial commerce architecture and interactive hardware configurator built on a strict typographic grid.",
       metrics: "1.1s LCP across mobile",
@@ -582,8 +585,8 @@ export const SITE_CONTENT = {
       category: "brand",
       role: "Brand Identity & Docs Portal",
       year: "2025",
-      maker: "Member Three",
-      team: ["Member Two", "Member Three"],
+      maker: "Sanjeev Aluwala",
+      team: ["Yug More", "Sanjeev Aluwala", "Siddesh More"],
       summary:
         "Visual identity, motion language, and developer documentation portal for an open-source hardware lab.",
       metrics: "4.2x developer adoption",
@@ -627,8 +630,8 @@ export const SITE_CONTENT = {
       category: "dev",
       role: "Frontend Architecture & Virtualization",
       year: "2025",
-      maker: "Member Four",
-      team: ["Member Three", "Member Four"],
+      maker: "Sangram Ghorpade",
+      team: ["Sanjeev Aluwala", "Sangram Ghorpade"],
       summary:
         "Real-time financial research workbench with keyboard-first navigation and tokenized dark/light themes.",
       metrics: "60fps table virtualization",
@@ -672,8 +675,8 @@ export const SITE_CONTENT = {
       category: "web",
       role: "Editorial Web & Scroll Choreography",
       year: "2025",
-      maker: "Member One",
-      team: ["Member One", "Member Two"],
+      maker: "Abhishek Yadav",
+      team: ["Abhishek Yadav", "Yug More", "Siddesh More"],
       summary:
         "Spatial storytelling microsite combining choreographed scroll transitions with sub-second static delivery.",
       metrics: "99 Lighthouse performance",
@@ -717,8 +720,8 @@ export const SITE_CONTENT = {
       category: "design",
       role: "AI Evaluation UI & Design System",
       year: "2026",
-      maker: "Member Two",
-      team: ["Member Two", "Member Four"],
+      maker: "Siddesh More",
+      team: ["Sangram Ghorpade", "Siddesh More"],
       summary:
         "Structured prompt-evaluation studio and audit-log interface for enterprise compliance workflows.",
       metrics: "2.8x faster review cycles",
@@ -762,8 +765,8 @@ export const SITE_CONTENT = {
       category: "brand",
       role: "Technical Identity & Web Flagship",
       year: "2025",
-      maker: "Member Two",
-      team: ["Member One", "Member Two"],
+      maker: "Yug More",
+      team: ["Abhishek Yadav", "Yug More"],
       summary:
         "Architectural visual identity and investor portal for an autonomous grid-storage infrastructure company.",
       metrics: "3.4x inbound enterprise demos",
@@ -807,8 +810,8 @@ export const SITE_CONTENT = {
       category: "dev",
       role: "Design-to-Code Token Pipeline",
       year: "2026",
-      maker: "Member Three",
-      team: ["Member Three", "Member Four"],
+      maker: "Sanjeev Aluwala",
+      team: ["Sanjeev Aluwala", "Sangram Ghorpade", "Siddesh More"],
       summary:
         "Automated multi-theme CSS token compiler and live visual regression playground for distributed product teams.",
       metrics: "100% token parity",
@@ -852,8 +855,8 @@ export const SITE_CONTENT = {
       category: "web",
       role: "Marketing Platform & Case Archive",
       year: "2024",
-      maker: "Member One",
-      team: ["Member One", "Member Three"],
+      maker: "Abhishek Yadav",
+      team: ["Abhishek Yadav", "Sanjeev Aluwala"],
       summary:
         "Modular B2B marketing platform with instant URL-synced filtering and static edge caching.",
       metrics: "0.8s global TTFB",
@@ -897,8 +900,8 @@ export const SITE_CONTENT = {
       category: "design",
       role: "Instrument UI & Accessibility Audit",
       year: "2025",
-      maker: "Member Four",
-      team: ["Member Two", "Member Four"],
+      maker: "Sangram Ghorpade",
+      team: ["Yug More", "Sangram Ghorpade", "Siddesh More"],
       summary:
         "High-contrast lab telemetry interface engineered for WCAG AA compliance under low-light laboratory conditions.",
       metrics: "Zero a11y audit defects",
@@ -942,8 +945,8 @@ export const SITE_CONTENT = {
       category: "dev",
       role: "Interactive Pipeline Builder",
       year: "2026",
-      maker: "Member Three",
-      team: ["Member One", "Member Three", "Member Four"],
+      maker: "Siddesh More",
+      team: ["Abhishek Yadav", "Sanjeev Aluwala", "Siddesh More"],
       summary:
         "Visual CI/CD workflow inspector with live node diagnostics and zero-runtime-overhead SVG connectors.",
       metrics: "52% faster incident triage",
@@ -987,8 +990,8 @@ export const SITE_CONTENT = {
       category: "brand",
       role: "Editorial Brand & Publication System",
       year: "2024",
-      maker: "Member Two",
-      team: ["Member Two", "Member Three"],
+      maker: "Yug More",
+      team: ["Yug More", "Siddesh More"],
       summary:
         "Digital monograph identity, grid-driven reading system, and archival index for an architectural research press.",
       metrics: "68% higher issue retention",
@@ -1026,14 +1029,16 @@ export const SITE_CONTENT = {
   ] satisfies ProjectPlaceholder[],
   team: [
     {
+      id: "abhishek-yadav",
+      slug: "abhishek-yadav",
       index: "01",
-      name: "Member One",
+      name: "Abhishek Yadav",
       role: "Principal Creative Technologist",
       focus: "Architecture, WebGL, Design Systems",
       bio: "Leads technical architecture and interactive systems across client flagships. Spends equal time profiling rendering pipelines, tuning motion curves, and writing production React.",
       skills: ["React 18", "TypeScript", "WebGL", "Motion Systems", "Edge Perf"],
       selectedProjectSlugs: ["project-alpha", "project-epsilon", "project-iota"],
-      initials: "M1",
+      initials: "AY",
       portraitSeed: "a",
       socials: [
         { platform: "github", href: "https://github.com" },
@@ -1042,14 +1047,16 @@ export const SITE_CONTENT = {
       ],
     },
     {
+      id: "yug-more",
+      slug: "yug-more",
       index: "02",
-      name: "Member Two",
+      name: "Yug More",
       role: "Art Director & Typography Lead",
       focus: "Editorial Grids, Brand Systems, Motion",
       bio: "Directs visual identity, typographic hierarchy, and Swiss-inspired grid systems. Turns dense technical capabilities into calm, memorable editorial narratives.",
       skills: ["Art Direction", "Typography", "Brand Systems", "Figma Tokens"],
       selectedProjectSlugs: ["project-beta", "project-gamma", "project-eta"],
-      initials: "M2",
+      initials: "YM",
       portraitSeed: "b",
       socials: [
         { platform: "x", href: "https://x.com" },
@@ -1057,14 +1064,16 @@ export const SITE_CONTENT = {
       ],
     },
     {
+      id: "sanjeev-aluwala",
+      slug: "sanjeev-aluwala",
       index: "03",
-      name: "Member Three",
+      name: "Sanjeev Aluwala",
       role: "Staff Frontend Engineer",
       focus: "Performance, Accessibility, React",
       bio: "Architects accessible component libraries, tokenized CSS pipelines, and ultra-fast static builds. Obsesses over keyboard ergonomics and zero-layout-shift interfaces.",
       skills: ["React", "Accessibility", "Tailwind v4", "Vite", "State Machines"],
       selectedProjectSlugs: ["project-delta", "project-theta", "project-lambda"],
-      initials: "M3",
+      initials: "SA",
       portraitSeed: "c",
       socials: [
         { platform: "github", href: "https://github.com" },
@@ -1072,24 +1081,43 @@ export const SITE_CONTENT = {
       ],
     },
     {
+      id: "sangram-ghorpade",
+      slug: "sangram-ghorpade",
       index: "04",
-      name: "Member Four",
+      name: "Sangram Ghorpade",
       role: "Design Engineer & AI Systems",
       focus: "Interactive Prototypes, LLM Tooling",
       bio: "Bridges interface prototyping and applied LLM workflows for developer and compliance products. Focuses on structured output UIs, diff viewers, and evaluation tools.",
       skills: ["Design Engineering", "AI Interfaces", "Prototyping", "Data Grids"],
-      selectedProjectSlugs: ["project-zeta", "project-kappa", "project-lambda"],
-      initials: "M4",
+      selectedProjectSlugs: ["project-zeta", "project-kappa", "project-beta"],
+      initials: "SG",
       portraitSeed: "d",
       socials: [
         { platform: "github", href: "https://github.com" },
         { platform: "x", href: "https://x.com" },
       ],
     },
+    {
+      id: "siddesh-more",
+      slug: "siddesh-more",
+      index: "05",
+      name: "Siddesh More",
+      role: "Product Designer & Motion Engineer",
+      focus: "Design Systems, Micro-interactions, Docs",
+      bio: "Shapes interactive product systems, documentation portals, and tactile micro-interactions. Ensures visual rhythm and reduced-motion discipline hold up across every viewport.",
+      skills: ["Design Systems", "Motion", "Product UI", "SVG Craft", "Docs UX"],
+      selectedProjectSlugs: ["project-gamma", "project-epsilon", "project-mu"],
+      initials: "SM",
+      portraitSeed: "e",
+      socials: [
+        { platform: "github", href: "https://github.com" },
+        { platform: "linkedin", href: "https://linkedin.com" },
+      ],
+    },
   ] satisfies TeamMemberPlaceholder[],
   teamPage: {
     eyebrow: "the team",
-    headlineLight: "Four Principals,",
+    headlineLight: "Five Principals,",
     headlineBold: "Direct Craft.",
     subtext:
       "We stay intentionally small so every project is designed and engineered by the senior partners you meet on day one.",
@@ -1158,7 +1186,7 @@ export const SITE_CONTENT = {
           quarter: "Q1 // FOUNDING",
           title: "Studio established between Montreal and Zurich",
           description:
-            "Four former product leads formed an independent practice focused on design-engineered web flagships and developer tools.",
+            "Five former product leads formed an independent practice focused on design-engineered web flagships and developer tools.",
         },
         {
           year: "2024",

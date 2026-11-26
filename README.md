@@ -1,4 +1,4 @@
-# AgencyName — Portfolio & Studio Website
+# 404 Studio — Portfolio & Studio Website
 
 Digital engineering and creative studio portfolio built with React 18, Vite, TypeScript, Tailwind CSS v4, React Router, Framer Motion, and Lucide icons. All design tokens, typography, ruled box grid rules, and motion specs are documented in [src/DESIGN.md](src/DESIGN.md).
 
@@ -25,6 +25,14 @@ npm run preview
 
 ---
 
+## Wordmark Font Setup (Garet)
+
+The `"404 Studio"` wordmark uses `font-brand`, currently configured with `Unbounded` Bold as a fallback. To enable Garet:
+1. Drop `Garet-Bold.woff2` and/or `Garet-Heavy.woff2` into `public/fonts/`.
+2. Uncomment the `@font-face` rules at the top of `src/styles/globals.css`.
+
+---
+
 ## Deploying to Vercel
 
 1. Push this repository to GitHub, GitLab, or Bitbucket.
@@ -40,18 +48,17 @@ npm run preview
 
 All brand copy, projects, team members, contact details, and navigation live in **`src/data/content.ts`**.
 
-### 1. Replacing `"AgencyName"` and Brand Details
-1. Open `src/data/content.ts` and update `AGENCY_NAME` on line 1 (used across the navbar, footer, page titles, and loader).
-2. Update `SITE_CONTENT.brand` (`email`, `whatsapp`, `whatsappHref`, `location`, `coordinates`, `description`).
-3. Update static `<title>` and Open Graph tags in `index.html`, plus URLs in `public/sitemap.xml`.
+### 1. Updating Brand Details
+1. Open `src/data/content.ts` and update `AGENCY_NAME` and `SITE_CONTENT.brand` (`email`, `whatsapp`, `whatsappHref`, `location`, `coordinates`, `description`).
+2. Update static `<title>` and Open Graph tags in `index.html`, plus URLs in `public/sitemap.xml`.
 
 ### 2. Adding a Project
 1. Add a new local SVG or image file in `public/images/projects/`.
 2. Append a new `ProjectPlaceholder` object to `SITE_CONTENT.projects` in `src/data/content.ts` with a unique `slug`, `index`, `category` (`"web" | "design" | "brand" | "dev"`), `year`, `team`, `summary`, `metrics`, `stack`, `heroImage`, `story` (`challenge`, `approach`, `result`), and `gallery`.
 3. Add the new `/work/<slug>` entry to `public/sitemap.xml`.
 
-### 3. Adding a Team Member
-1. Add a new `TeamMemberPlaceholder` object to `SITE_CONTENT.team` in `src/data/content.ts` (`index`, `name`, `role`, `focus`, `bio`, `skills`, `selectedProjectSlugs`, `initials`, `portraitSeed`, `socials`).
+### 3. Adding or Editing a Team Member
+1. Edit or append a `TeamMemberPlaceholder` object in `SITE_CONTENT.team` in `src/data/content.ts` (`id`, `slug`, `index`, `name`, `role`, `focus`, `bio`, `skills`, `selectedProjectSlugs`, `initials`, `portraitSeed`, `socials`).
 2. Reference that member's `name` inside `team` on any project in `SITE_CONTENT.projects` to automatically populate the **"Who Made What"** contribution matrix on `/team`.
 
 ### 4. Connecting the Contact Form

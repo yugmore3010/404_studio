@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { AGENCY_NAME, SITE_CONTENT } from "@/data/content";
+import { SITE_CONTENT } from "@/data/content";
 import { Box, BoxGrid } from "@/components/ui/Box";
+import { Wordmark } from "@/components/ui/Wordmark";
 import { Container } from "./Container";
 
 export function Footer() {
@@ -24,16 +25,7 @@ export function Footer() {
           <Box tone="light" padding="md" corners>
             <div className="flex flex-col justify-between gap-8">
               <div>
-                <Link
-                  to="/"
-                  className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink hover:text-brand-blue"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-2 w-2 bg-brand-blue"
-                  />
-                  <span>{AGENCY_NAME}</span>
-                </Link>
+                <Wordmark variant="plain" />
                 <p className="mt-4 text-sm leading-relaxed text-ink/75">
                   {SITE_CONTENT.brand.description}
                 </p>

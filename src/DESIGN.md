@@ -1,6 +1,6 @@
 # Design System Specification (`src/DESIGN.md`)
 
-> Stage 1 reference specification for **AgencyName**. All subsequent stages (pages, case studies, team, studio, contact) must adhere strictly to these tokens, components, and rules.
+> Stage 1 reference specification for **404 Studio**. All subsequent stages (pages, case studies, team, studio, contact) must adhere strictly to these tokens, components, and rules.
 
 ---
 
@@ -45,6 +45,7 @@ All fonts are self-hosted via `@fontsource` (zero external font CDNs) with `font
 | `font-mono` | `JetBrains Mono` | `200`, `300`, `400`, `500` | Uppercase metadata, navigation, `[ bracket ]` tags, `01/02/03` numbering, buttons. Tracking `0.08em`, size `11px–13px`. |
 | `font-dot` | `Doto` | `200`, `400`, `700` | Dot-matrix display accents: big stat numbers, one spotlight word in hero headlines, section index numbers, loader numerals. |
 | `font-code` | `IBM Plex Mono` | `400` | Technical captions, coordinate readouts, code snippets. |
+| `font-brand` | `Garet` (fallback `Unbounded` Bold) | `700–800` | Exclusively for the **404 Studio** wordmark (`Wordmark` component). |
 
 ---
 
@@ -89,5 +90,5 @@ Component: `src/components/GradientBackdrop.tsx` with `variant="hero" | "section
 
 ## 7. Content Placeholder Rule
 
-- **Single Source of Truth:** All brand copy, agency name (`AGENCY_NAME = "AgencyName"`), team members (`Member One`, etc.), projects (`Project Alpha`, etc.), clients, emails (`hello@agencyname.com`), and social links live exclusively in `src/data/content.ts`.
+- **Single Source of Truth:** All brand copy, agency name (`AGENCY_NAME = "404 Studio"`), team members (`Abhishek Yadav`, etc.), projects (`Project Alpha`, etc.), clients, emails (`hello@404studio.com`), and social links live exclusively in `src/data/content.ts`.
 - **No Lorem Ipsum:** Use concise, realistic placeholder copy so layouts reflect true line lengths and rhythm.

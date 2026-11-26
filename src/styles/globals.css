@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+/*
+ * TODO: Drop Garet font files into public/fonts/ (Garet-Bold.woff2 and/or Garet-Heavy.woff2),
+ * then uncomment the @font-face rules below to switch the "404 Studio" wordmark from the
+ * Unbounded Bold fallback to Garet automatically.
+ *
+ * @font-face {
+ *   font-family: "Garet";
+ *   src: url("/fonts/Garet-Bold.woff2") format("woff2");
+ *   font-weight: 700;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ *
+ * @font-face {
+ *   font-family: "Garet";
+ *   src: url("/fonts/Garet-Heavy.woff2") format("woff2");
+ *   font-weight: 800;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
 @theme {
   /* Brand & Palette Tokens */
   --color-brand-blue: #2552fc;
@@ -22,6 +44,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-dot: "Doto", ui-monospace, monospace;
   --font-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-brand: "Garet", "Unbounded", ui-sans-serif, system-ui, sans-serif;
 
   /* Crisp Architectural Radii (0-4px max) */
   --radius-none: 0px;
