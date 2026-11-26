@@ -69,16 +69,18 @@ export function Footer() {
                   />
                 </Link>
               ))}
-              <Link
-                to={SITE_CONTENT.nav.styleguideLink.to}
-                className="group flex items-center justify-between pt-1 font-mono text-xs uppercase tracking-[0.08em] text-brand-blue transition-colors hover:text-blue-700"
-              >
-                <span>
-                  <span className="mr-2 text-brand-blue/50">05</span>
-                  {SITE_CONTENT.nav.styleguideLink.label}
-                </span>
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
+              {import.meta.env.DEV ? (
+                <Link
+                  to={SITE_CONTENT.nav.styleguideLink.to}
+                  className="group flex items-center justify-between pt-1 font-mono text-xs uppercase tracking-[0.08em] text-brand-blue transition-colors hover:text-blue-700"
+                >
+                  <span>
+                    <span className="mr-2 text-brand-blue/50">05</span>
+                    {SITE_CONTENT.nav.styleguideLink.label}
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </Link>
+              ) : null}
             </nav>
           </Box>
 
@@ -143,7 +145,7 @@ export function Footer() {
             {SITE_CONTENT.footer.legalLine}
           </p>
           <span className="font-code text-[11px] text-ink/50">
-            SYS_STAGE_01 // GRID_12_1280
+            SYS_V1.0 // GRID_12_1280
           </span>
         </div>
       </Container>

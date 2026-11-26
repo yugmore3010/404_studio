@@ -8,9 +8,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
 import { SITE_CONTENT } from "@/data/content";
+import { usePageMeta } from "@/lib/usePageMeta";
 
 export function TeamPage() {
   const { teamPage, team, projects } = SITE_CONTENT;
+
+  usePageMeta({
+    title: "Team",
+    description: teamPage.subtext,
+    path: "/team",
+  });
 
   return (
     <div>

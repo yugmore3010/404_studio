@@ -29,6 +29,7 @@ import {
   type ProjectPlaceholder,
 } from "@/data/content";
 import { cn } from "@/lib/cn";
+import { usePageMeta } from "@/lib/usePageMeta";
 
 const CAPABILITY_ICONS: Record<CapabilityIconName, typeof Globe> = {
   globe: Globe,
@@ -53,6 +54,8 @@ function ProjectThumbnail({
       <img
         src={src}
         alt={`${title} visual preview`}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
       />
 
@@ -109,6 +112,11 @@ function ProjectMarqueeCard({
 }
 
 export function HomePage() {
+  usePageMeta({
+    title: `${SITE_CONTENT.brand.name} — ${SITE_CONTENT.brand.tagline}`,
+    description: SITE_CONTENT.brand.description,
+    path: "/",
+  });
   const [marqueePlaying, setMarqueePlaying] = useState(true);
   const [openFaqIndex, setOpenFaqIndex] = useState<string | null>("01");
   const prefersReducedMotion = useReducedMotion();

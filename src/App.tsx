@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { FirstVisitLoader } from "@/components/FirstVisitLoader";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ContactPage } from "@/pages/ContactPage";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { StudioPage } from "@/pages/StudioPage";
@@ -26,6 +28,7 @@ function AppShell() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-cream text-ink">
+      <FirstVisitLoader />
       <ScrollToTop />
       <Navbar tone={navbarTone} />
 
@@ -47,7 +50,10 @@ function AppShell() {
               <Route path="/work/:slug" element={<WorkDetailPage />} />
               <Route path="/team" element={<TeamPage />} />
               <Route path="/studio" element={<StudioPage />} />
-              <Route path="/styleguide" element={<StyleguidePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              {import.meta.env.DEV ? (
+                <Route path="/styleguide" element={<StyleguidePage />} />
+              ) : null}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </motion.div>

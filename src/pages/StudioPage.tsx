@@ -4,6 +4,7 @@ import { Box, BoxGrid } from "@/components/ui/Box";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SITE_CONTENT } from "@/data/content";
+import { usePageMeta } from "@/lib/usePageMeta";
 
 export function StudioPage() {
   const {
@@ -17,6 +18,12 @@ export function StudioPage() {
     toolsSection,
     cta,
   } = SITE_CONTENT.studioPage;
+
+  usePageMeta({
+    title: "Studio",
+    description: `${SITE_CONTENT.brand.name} studio philosophy, values, timeline, and engineering stack.`,
+    path: "/studio",
+  });
 
   return (
     <div data-surface="light" className="bg-cream text-ink">

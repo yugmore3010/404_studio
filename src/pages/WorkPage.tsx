@@ -14,6 +14,7 @@ import {
   type ProjectCategory,
 } from "@/data/content";
 import { cn } from "@/lib/cn";
+import { usePageMeta } from "@/lib/usePageMeta";
 
 type FilterValue = "all" | ProjectCategory;
 
@@ -22,6 +23,11 @@ function isValidFilter(value: string | null): value is FilterValue {
 }
 
 export function WorkPage() {
+  usePageMeta({
+    title: "Work",
+    description: SITE_CONTENT.workPage.subtext,
+    path: "/work",
+  });
   const [searchParams, setSearchParams] = useSearchParams();
   const prefersReducedMotion = useReducedMotion();
 
@@ -180,6 +186,8 @@ export function WorkPage() {
                           <img
                             src={project.heroImage}
                             alt={`${project.title} preview`}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
                           />
 

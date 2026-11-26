@@ -8,6 +8,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
 import { SITE_CONTENT } from "@/data/content";
 import { cn } from "@/lib/cn";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function WorkDetailPage() {
@@ -15,12 +16,21 @@ export function WorkDetailPage() {
   const projectIndex = SITE_CONTENT.projects.findIndex(
     (item) => item.slug === slug,
   );
+  const foundProject = projectIndex !== -1 ? SITE_CONTENT.projects[projectIndex] : null;
 
-  if (projectIndex === -1) {
+  usePageMeta({
+    title: foundProject ? foundProject.title : "404 — Project Not Found",
+    description: foundProject
+      ? foundProject.summary
+      : "The requested case study could not be found.",
+    path: slug ? `/work/${slug}` : "/work",
+  });
+
+  if (!foundProject) {
     return <NotFoundPage />;
   }
 
-  const project = SITE_CONTENT.projects[projectIndex];
+  const project = foundProject;
   const nextProject =
     SITE_CONTENT.projects[(projectIndex + 1) % SITE_CONTENT.projects.length];
 
@@ -232,6 +242,8 @@ export function WorkDetailPage() {
                       <img
                         src={item.src}
                         alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
                         className={cn(
                           "w-full object-cover",
                           item.span === "full"

@@ -155,6 +155,8 @@ export const SITE_CONTENT = {
     description:
       "An independent creative technology studio crafting resilient web platforms, design systems, and tactile digital products.",
     email: "hello@agencyname.com",
+    whatsapp: "+1 (514) 555-0148",
+    whatsappHref: "https://wa.me/15145550148",
     location: "Montreal / Zurich — Remote",
     coordinates: "45.5017° N / 73.5673° W",
     copyrightYear: "2026",
@@ -1246,6 +1248,26 @@ export const SITE_CONTENT = {
         "Share your timeline, goals, or technical brief. We respond within one business day.",
       buttonLabel: "Go to contact",
     },
+  },
+  contactPage: {
+    eyebrow: "contact",
+    titleLight: "Start a",
+    titleBold: "Conversation.",
+    description:
+      "Tell us what you are building, your target launch window, and where your product needs design or engineering depth.",
+    projectTypes: [
+      "Web Platform",
+      "Design System",
+      "Brand Identity",
+      "Frontend Engineering",
+      "AI Product / Tooling",
+    ],
+    budgets: [
+      "$10k – $25k",
+      "$25k – $50k",
+      "$50k – $100k",
+      "$100k+",
+    ],
   },
   styleguide: {
     label: "[ design system v1.0 ]",
