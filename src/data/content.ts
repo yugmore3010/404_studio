@@ -105,9 +105,33 @@ export interface TeamMemberPlaceholder {
   name: string;
   role: string;
   focus: string;
+  bio: string;
+  skills: string[];
+  selectedProjectSlugs: string[];
   initials: string;
   portraitSeed: "a" | "b" | "c" | "d";
   socials: TeamMemberSocial[];
+}
+
+export interface StudioValueItem {
+  index: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+export interface StudioMilestoneItem {
+  year: string;
+  quarter: string;
+  title: string;
+  description: string;
+}
+
+export interface StudioToolItem {
+  index: string;
+  category: string;
+  name: string;
+  note: string;
 }
 
 export interface StatPlaceholder {
@@ -1004,6 +1028,9 @@ export const SITE_CONTENT = {
       name: "Member One",
       role: "Principal Creative Technologist",
       focus: "Architecture, WebGL, Design Systems",
+      bio: "Leads technical architecture and interactive systems across client flagships. Spends equal time profiling rendering pipelines, tuning motion curves, and writing production React.",
+      skills: ["React 18", "TypeScript", "WebGL", "Motion Systems", "Edge Perf"],
+      selectedProjectSlugs: ["project-alpha", "project-epsilon", "project-iota"],
       initials: "M1",
       portraitSeed: "a",
       socials: [
@@ -1017,6 +1044,9 @@ export const SITE_CONTENT = {
       name: "Member Two",
       role: "Art Director & Typography Lead",
       focus: "Editorial Grids, Brand Systems, Motion",
+      bio: "Directs visual identity, typographic hierarchy, and Swiss-inspired grid systems. Turns dense technical capabilities into calm, memorable editorial narratives.",
+      skills: ["Art Direction", "Typography", "Brand Systems", "Figma Tokens"],
+      selectedProjectSlugs: ["project-beta", "project-gamma", "project-eta"],
       initials: "M2",
       portraitSeed: "b",
       socials: [
@@ -1029,6 +1059,9 @@ export const SITE_CONTENT = {
       name: "Member Three",
       role: "Staff Frontend Engineer",
       focus: "Performance, Accessibility, React",
+      bio: "Architects accessible component libraries, tokenized CSS pipelines, and ultra-fast static builds. Obsesses over keyboard ergonomics and zero-layout-shift interfaces.",
+      skills: ["React", "Accessibility", "Tailwind v4", "Vite", "State Machines"],
+      selectedProjectSlugs: ["project-delta", "project-theta", "project-lambda"],
       initials: "M3",
       portraitSeed: "c",
       socials: [
@@ -1041,6 +1074,9 @@ export const SITE_CONTENT = {
       name: "Member Four",
       role: "Design Engineer & AI Systems",
       focus: "Interactive Prototypes, LLM Tooling",
+      bio: "Bridges interface prototyping and applied LLM workflows for developer and compliance products. Focuses on structured output UIs, diff viewers, and evaluation tools.",
+      skills: ["Design Engineering", "AI Interfaces", "Prototyping", "Data Grids"],
+      selectedProjectSlugs: ["project-zeta", "project-kappa", "project-lambda"],
       initials: "M4",
       portraitSeed: "d",
       socials: [
@@ -1049,6 +1085,168 @@ export const SITE_CONTENT = {
       ],
     },
   ] satisfies TeamMemberPlaceholder[],
+  teamPage: {
+    eyebrow: "the team",
+    headlineLight: "Four Principals,",
+    headlineBold: "Direct Craft.",
+    subtext:
+      "We stay intentionally small so every project is designed and engineered by the senior partners you meet on day one.",
+    matrixEyebrow: "contribution matrix",
+    matrixTitleLight: "Who Made",
+    matrixTitleBold: "What",
+    matrixNote:
+      "Cross-functional pairing across all twelve shipped projects. Scroll horizontally on smaller viewports.",
+  },
+  studioPage: {
+    eyebrow: "studio",
+    locationLine: "Montreal / Zurich — Independent Practice",
+    titleLight: "A calm workshop for",
+    titleBold: "enduring software.",
+    manifesto: {
+      lead: "We are an independent creative technology studio building digital products and identities that prioritize ",
+      boldOne: "clarity over noise",
+      middle: ", ",
+      blueAccent: "engineering discipline",
+      tail: " over fleeting spectacle, and direct principal collaboration from the first ruled grid to final production deploy.",
+    },
+    valuesSection: {
+      index: "01",
+      eyebrow: "principles",
+      titleLight: "How we",
+      titleBold: "think",
+      items: [
+        {
+          index: "01",
+          label: "craft",
+          title: "Precision before ornament",
+          description:
+            "Every border, spacing increment, and typographic contrast earns its place by making the interface faster to read and easier to trust.",
+        },
+        {
+          index: "02",
+          label: "structure",
+          title: "Senior makers only",
+          description:
+            "No account managers or handoff decks. The designers shaping the visual language write and review the production components.",
+        },
+        {
+          index: "03",
+          label: "access",
+          title: "Accessible by default",
+          description:
+            "Keyboard navigation, reduced-motion fallbacks, and clean semantic landmarks are treated as baseline engineering—never post-launch fixes.",
+        },
+        {
+          index: "04",
+          label: "durability",
+          title: "Built to outlast trends",
+          description:
+            "We favor standard web primitives, tokenized stylesheets, and lean dependency trees that internal teams can maintain years later.",
+        },
+      ] satisfies StudioValueItem[],
+    },
+    milestonesSection: {
+      index: "02",
+      eyebrow: "timeline",
+      titleLight: "2024 to",
+      titleBold: "2026",
+      items: [
+        {
+          year: "2024",
+          quarter: "Q1 // FOUNDING",
+          title: "Studio established between Montreal and Zurich",
+          description:
+            "Four former product leads formed an independent practice focused on design-engineered web flagships and developer tools.",
+        },
+        {
+          year: "2024",
+          quarter: "Q4 // SYSTEM V1",
+          title: "Shipped first six multi-brand token architectures",
+          description:
+            "Standardized our ruled-grid CSS architecture and delivered production web platforms for Series A infrastructure teams.",
+        },
+        {
+          year: "2025",
+          quarter: "Q2 // EXPANSION",
+          title: "Opened applied AI & telemetry UI practice",
+          description:
+            "Expanded into structured LLM evaluation workbenches, real-time financial tables, and WCAG AA laboratory interfaces.",
+        },
+        {
+          year: "2026",
+          quarter: "Q1 // PRESENT",
+          title: "Twelve flagship case studies & open system tooling",
+          description:
+            "Partnering with select hardware labs, research teams, and software startups on Q2–Q3 product and brand releases.",
+        },
+      ] satisfies StudioMilestoneItem[],
+    },
+    toolsSection: {
+      index: "03",
+      eyebrow: "stack & tooling",
+      titleLight: "Daily",
+      titleBold: "Instruments",
+      items: [
+        {
+          index: "01",
+          category: "ui",
+          name: "React 18",
+          note: "Concurrent component architectures",
+        },
+        {
+          index: "02",
+          category: "types",
+          name: "TypeScript",
+          note: "Strict end-to-end static safety",
+        },
+        {
+          index: "03",
+          category: "styles",
+          name: "Tailwind CSS v4",
+          note: "Token-driven @theme stylesheets",
+        },
+        {
+          index: "04",
+          category: "build",
+          name: "Vite",
+          note: "Fast HMR & lean production bundles",
+        },
+        {
+          index: "05",
+          category: "motion",
+          name: "Framer Motion",
+          note: "Layout & reduced-motion choreography",
+        },
+        {
+          index: "06",
+          category: "design",
+          name: "Figma Tokens",
+          note: "1:1 design-to-code parity",
+        },
+        {
+          index: "07",
+          category: "qa",
+          name: "Playwright / CDP",
+          note: "Automated multi-viewport verification",
+        },
+        {
+          index: "08",
+          category: "edge",
+          name: "Cloudflare Edge",
+          note: "Sub-second global static delivery",
+        },
+      ] satisfies StudioToolItem[],
+    },
+    cta: {
+      label: "next step",
+      index: "04",
+      titleLight: "Ready to collaborate",
+      titleBold: "with our studio?",
+      description:
+        "Share your timeline, goals, or technical brief. We respond within one business day.",
+      buttonLabel: "Go to contact",
+    },
+  },
   styleguide: {
     label: "[ design system v1.0 ]",
     titleLight: "Precision",

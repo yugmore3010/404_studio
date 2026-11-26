@@ -5,7 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { StudioPage } from "@/pages/StudioPage";
 import { StyleguidePage } from "@/pages/StyleguidePage";
+import { TeamPage } from "@/pages/TeamPage";
 import { WorkDetailPage } from "@/pages/WorkDetailPage";
 import { WorkPage } from "@/pages/WorkPage";
 
@@ -20,11 +22,12 @@ function ScrollToTop() {
 function AppShell() {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
+  const navbarTone = location.pathname === "/studio" ? "light" : "dark";
 
   return (
     <div className="flex min-h-dvh flex-col bg-cream text-ink">
       <ScrollToTop />
-      <Navbar tone="dark" />
+      <Navbar tone={navbarTone} />
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
@@ -42,6 +45,8 @@ function AppShell() {
               <Route path="/" element={<HomePage />} />
               <Route path="/work" element={<WorkPage />} />
               <Route path="/work/:slug" element={<WorkDetailPage />} />
+              <Route path="/team" element={<TeamPage />} />
+              <Route path="/studio" element={<StudioPage />} />
               <Route path="/styleguide" element={<StyleguidePage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

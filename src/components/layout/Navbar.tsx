@@ -51,7 +51,7 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  const isDarkSurface = tone === "dark" || scrolled;
+  const isDarkSurface = tone === "dark";
 
   return (
     <>
@@ -59,10 +59,12 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
         data-surface={isDarkSurface ? "dark" : "light"}
         className={cn(
           "sticky top-0 z-40 w-full transition-colors duration-200",
-          scrolled
-            ? "border-b border-line-dark bg-blue-950/85 text-white backdrop-blur-md"
-            : tone === "dark"
-              ? "border-b border-transparent bg-transparent text-white"
+          isDarkSurface
+            ? scrolled
+              ? "border-b border-line-dark bg-blue-950/85 text-white backdrop-blur-md"
+              : "border-b border-transparent bg-transparent text-white"
+            : scrolled
+              ? "border-b border-line-light bg-cream/90 text-ink backdrop-blur-md"
               : "border-b border-line-light bg-cream/85 text-ink backdrop-blur-md",
         )}
       >
@@ -88,7 +90,9 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
             className="hidden items-center gap-7 md:flex"
           >
             {SITE_CONTENT.nav.items.map((item) => {
-              const isActive = location.pathname === item.to;
+              const isActive =
+                location.pathname === item.to ||
+                (item.to !== "/" && location.pathname.startsWith(`${item.to}/`));
               return (
                 <Link
                   key={item.to}
