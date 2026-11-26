@@ -16,13 +16,20 @@ export interface HeroFact {
   text: string;
 }
 
-export type ThumbnailPattern =
-  | "grid"
-  | "radial"
-  | "bars"
-  | "matrix"
-  | "wave"
-  | "frame";
+export type ProjectCategory = "web" | "design" | "brand" | "dev";
+
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+  span: "full" | "wide" | "narrow";
+}
+
+export interface ProjectStory {
+  challenge: string;
+  approach: string;
+  result: string;
+}
 
 export interface ProjectPlaceholder {
   id: string;
@@ -30,12 +37,17 @@ export interface ProjectPlaceholder {
   index: string;
   title: string;
   client: string;
-  category: string;
+  category: ProjectCategory;
+  role: string;
   year: string;
   maker: string;
+  team: string[];
   summary: string;
   metrics: string;
-  thumbnailPattern: ThumbnailPattern;
+  stack: string[];
+  heroImage: string;
+  story: ProjectStory;
+  gallery: ProjectGalleryItem[];
 }
 
 export interface PillarPlaceholder {
@@ -103,6 +115,14 @@ export interface StatPlaceholder {
   label: string;
   detail: string;
 }
+
+export const WORK_FILTERS: Array<{ id: "all" | ProjectCategory; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "web", label: "Web" },
+  { id: "design", label: "Design" },
+  { id: "brand", label: "Brand" },
+  { id: "dev", label: "Dev" },
+];
 
 export const SITE_CONTENT = {
   brand: {
@@ -389,6 +409,13 @@ export const SITE_CONTENT = {
       chatLabel: "Prefer to chat?",
     },
   },
+  workPage: {
+    eyebrow: "selected archive",
+    headlineLight: "Selected",
+    headlineBold: "Work.",
+    subtext:
+      "Twelve production builds across web platforms, design systems, technical brand identities, and frontend engineering.",
+  },
   footer: {
     heading: "Ready to engineer what comes next?",
     subheading: "Accepting select product and brand engineering engagements for Q2–Q3.",
@@ -431,12 +458,49 @@ export const SITE_CONTENT = {
       title: "Project Alpha",
       client: "Client Northwind",
       category: "web",
+      role: "Web Architecture & Telemetry UI",
       year: "2026",
       maker: "Member One",
+      team: ["Member One", "Member Three"],
       summary:
-        "Modular telemetry console and multi-brand design system engineered for high-frequency logistics operators.",
+        "Modular telemetry console and multi-brand flagship engineered for high-frequency logistics operators.",
       metrics: "38% faster task completion",
-      thumbnailPattern: "grid",
+      stack: ["React 18", "TypeScript", "Tailwind v4", "WebSockets"],
+      heroImage: "/images/projects/project-01-hero.svg",
+      story: {
+        challenge:
+          "Northwind's legacy dispatch portal fragmented live fleet telemetry across four slow views, forcing operators to switch tabs during peak routing windows.",
+        approach:
+          "We unified the command surface onto a 12-column ruled grid with keyboard-driven filtering, streaming status cells, and strict color-token contrast.",
+        result:
+          "Dispatchers cut route-resolution time by 38% in field trials while maintaining sub-100ms interaction latency on mid-tier hardware.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Alpha modular console grid architecture",
+          caption: "FIG 01 // Multi-pane dispatch workspace layout",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Alpha live latency telemetry ring",
+          caption: "FIG 02 // Real-time throughput curve",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Alpha light editorial reporting view",
+          caption: "FIG 03 // Print-ready operator summary cards",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Alpha typographic scale specification",
+          caption: "FIG 04 // Tabular mono hierarchy & alert states",
+          span: "wide",
+        },
+      ],
     },
     {
       id: "project-beta",
@@ -445,12 +509,43 @@ export const SITE_CONTENT = {
       title: "Project Beta",
       client: "Client Meridian",
       category: "design",
-      year: "2025",
+      role: "Design System & Configurator UX",
+      year: "2026",
       maker: "Member Two",
+      team: ["Member Two", "Member Four"],
       summary:
-        "Editorial commerce architecture and interactive product configurator built on a strict typographic grid.",
+        "Editorial commerce architecture and interactive hardware configurator built on a strict typographic grid.",
       metrics: "1.1s LCP across mobile",
-      thumbnailPattern: "radial",
+      stack: ["Figma Tokens", "React", "Framer Motion", "CSS Grid"],
+      heroImage: "/images/projects/project-02-hero.svg",
+      story: {
+        challenge:
+          "Meridian needed one cohesive design language spanning editorial launches, technical spec sheets, and a custom modular hardware builder.",
+        approach:
+          "We authored 64 semantic tokens, built interactive specification tables, and paired crisp line borders with zero-shift motion previews.",
+        result:
+          "Checkout completion rose 27% on mobile and engineering onboarding time dropped by half across three product squads.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Beta editorial typography specimen",
+          caption: "FIG 01 // Display and mono spec sheet pairing",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Beta component token matrix",
+          caption: "FIG 02 // Dark-surface configurator shell",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Beta Core Web Vitals benchmark",
+          caption: "FIG 03 // Mobile LCP optimization profile",
+          span: "full",
+        },
+      ],
     },
     {
       id: "project-gamma",
@@ -458,13 +553,44 @@ export const SITE_CONTENT = {
       index: "03",
       title: "Project Gamma",
       client: "Client Solis",
-      category: "branding",
+      category: "brand",
+      role: "Brand Identity & Docs Portal",
       year: "2025",
       maker: "Member Three",
+      team: ["Member Two", "Member Three"],
       summary:
         "Visual identity, motion language, and developer documentation portal for an open-source hardware lab.",
       metrics: "4.2x developer adoption",
-      thumbnailPattern: "bars",
+      stack: ["Brand Guidelines", "MDX", "Vite", "SVG Motion"],
+      heroImage: "/images/projects/project-03-hero.svg",
+      story: {
+        challenge:
+          "Solis had strong open-source firmware adoption but lacked a recognizable visual system to anchor hardware releases and technical docs.",
+        approach:
+          "We designed a blueprint-inspired identity built around electric cobalt accents, dot-matrix numerals, and copy-pasteable hardware schematics.",
+        result:
+          "Documentation engagement quadrupled within two quarters and partner SDK contributions increased 4.2x.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Gamma identity telemetry emblem",
+          caption: "FIG 01 // Brand geometry & signal bars",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Gamma developer portal grid",
+          caption: "FIG 02 // Interactive API & firmware index",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Gamma cream documentation layout",
+          caption: "FIG 03 // High-contrast reading surface",
+          span: "full",
+        },
+      ],
     },
     {
       id: "project-delta",
@@ -472,13 +598,44 @@ export const SITE_CONTENT = {
       index: "04",
       title: "Project Delta",
       client: "Client Kestrel",
-      category: "development",
+      category: "dev",
+      role: "Frontend Architecture & Virtualization",
       year: "2025",
       maker: "Member Four",
+      team: ["Member Three", "Member Four"],
       summary:
         "Real-time financial research workbench with keyboard-first navigation and tokenized dark/light themes.",
       metrics: "60fps table virtualization",
-      thumbnailPattern: "matrix",
+      stack: ["React 18", "TypeScript", "TanStack Virtual", "Web Workers"],
+      heroImage: "/images/projects/project-04-hero.svg",
+      story: {
+        challenge:
+          "Analysts queried 50,000+ instrument rows per workspace, causing main-thread stalls during rapid keyboard filtering and sorting.",
+        approach:
+          "We moved index filtering into a dedicated Web Worker and built a virtualized grid with deterministic cell heights and zero-alloc updates.",
+        result:
+          "Sustained 60fps scrolling on large datasets and eliminated input lag across all analyst keyboard shortcuts.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Delta virtualized matrix workbench",
+          caption: "FIG 01 // Multi-column research grid",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Delta light theme report drawer",
+          caption: "FIG 02 // Dual-surface export panel",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Delta frame-time distribution",
+          caption: "FIG 03 // Sub-16ms frame budget telemetry",
+          span: "full",
+        },
+      ],
     },
     {
       id: "project-epsilon",
@@ -486,13 +643,44 @@ export const SITE_CONTENT = {
       index: "05",
       title: "Project Epsilon",
       client: "Client Vesper",
-      category: "motion",
-      year: "2024",
+      category: "web",
+      role: "Editorial Web & Scroll Choreography",
+      year: "2025",
       maker: "Member One",
+      team: ["Member One", "Member Two"],
       summary:
         "Spatial storytelling microsite combining choreographed scroll transitions with sub-second static delivery.",
       metrics: "99 Lighthouse performance",
-      thumbnailPattern: "wave",
+      stack: ["React", "Framer Motion", "Vite", "Self-hosted Fonts"],
+      heroImage: "/images/projects/project-05-hero.svg",
+      story: {
+        challenge:
+          "Vesper wanted a launch film experience for a spatial audio release without shipping heavy video payloads on cellular connections.",
+        approach:
+          "We replaced multi-megabyte video loops with layered CSS radial lighting, compositor-only motion curves, and lightweight SVG vector waves.",
+        result:
+          "Achieved 99 Lighthouse Performance on mobile while doubling average time-on-page compared to their prior release.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Epsilon acoustic wave diagram",
+          caption: "FIG 01 // Harmonic motion curve mapping",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Epsilon editorial chapter opener",
+          caption: "FIG 02 // Cream chapter & release notes",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Epsilon audio spec breakdown",
+          caption: "FIG 03 // Spatial channel routing spec",
+          span: "full",
+        },
+      ],
     },
     {
       id: "project-zeta",
@@ -500,13 +688,314 @@ export const SITE_CONTENT = {
       index: "06",
       title: "Project Zeta",
       client: "Client Halcyon",
-      category: "ai",
+      category: "design",
+      role: "AI Evaluation UI & Design System",
       year: "2026",
       maker: "Member Two",
+      team: ["Member Two", "Member Four"],
       summary:
         "Structured prompt-evaluation studio and audit-log interface for enterprise compliance workflows.",
       metrics: "2.8x faster review cycles",
-      thumbnailPattern: "frame",
+      stack: ["Design System", "React", "TypeScript", "Diff Engine"],
+      heroImage: "/images/projects/project-06-hero.svg",
+      story: {
+        challenge:
+          "Compliance teams reviewed hundreds of model outputs daily inside plain JSON dumps with no visual diffing or provenance markers.",
+        approach:
+          "We created a ruled side-by-side comparison grid highlighting citations, confidence thresholds, and keyboard-triaged approval states.",
+        result:
+          "Audit throughput improved 2.8x while cutting reviewer misclassifications during quarterly SOC2 checks.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Zeta structured audit diff panel",
+          caption: "FIG 01 // Side-by-side citation diffing",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Zeta pass-rate telemetry",
+          caption: "FIG 02 // Regression run scoring",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Zeta mono log typography",
+          caption: "FIG 03 // Audit log readability spec",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "project-eta",
+      slug: "project-eta",
+      index: "07",
+      title: "Project Eta",
+      client: "Client Boreal",
+      category: "brand",
+      role: "Technical Identity & Web Flagship",
+      year: "2025",
+      maker: "Member Two",
+      team: ["Member One", "Member Two"],
+      summary:
+        "Architectural visual identity and investor portal for an autonomous grid-storage infrastructure company.",
+      metrics: "3.4x inbound enterprise demos",
+      stack: ["Identity System", "React", "Tailwind v4", "SVG Art"],
+      heroImage: "/images/projects/project-07-hero.svg",
+      story: {
+        challenge:
+          "Boreal was transitioning from research spin-out to commercial utility contracts and needed an authoritative digital presence.",
+        approach:
+          "We anchored the brand in structural elevation diagrams, disciplined cream white-space, and live substation capacity readouts.",
+        result:
+          "Qualified enterprise demo requests grew 3.4x within 60 days of the Series A announcement.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Eta grid storage brand book",
+          caption: "FIG 01 // Elevation grid & mono wordmark",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Eta capacity readout screen",
+          caption: "FIG 02 // Substation telemetry overview",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Eta partner dossier layout",
+          caption: "FIG 03 // Technical spec sheet template",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "project-theta",
+      slug: "project-theta",
+      index: "08",
+      title: "Project Theta",
+      client: "Client Vector",
+      category: "dev",
+      role: "Design-to-Code Token Pipeline",
+      year: "2026",
+      maker: "Member Three",
+      team: ["Member Three", "Member Four"],
+      summary:
+        "Automated multi-theme CSS token compiler and live visual regression playground for distributed product teams.",
+      metrics: "100% token parity",
+      stack: ["TypeScript", "Style Dictionary", "Tailwind v4", "Vite"],
+      heroImage: "/images/projects/project-08-hero.svg",
+      story: {
+        challenge:
+          "Vector maintained separate dark console and cream editorial surfaces whose spacing and border tokens frequently drifted out of sync.",
+        approach:
+          "We built a single-source token compiler emitting Tailwind v4 @theme definitions alongside an interactive side-by-side preview matrix.",
+        result:
+          "Eliminated manual CSS overrides and guaranteed strict visual parity across four customer-facing applications.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Theta dual light and dark surface preview",
+          caption: "FIG 01 // Cream vs. deep navy parity matrix",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Theta compiler architecture",
+          caption: "FIG 02 // Automated @theme token pipeline",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Theta type scale verification",
+          caption: "FIG 03 // Cross-surface contrast assertions",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "project-iota",
+      slug: "project-iota",
+      index: "09",
+      title: "Project Iota",
+      client: "Client Stratum",
+      category: "web",
+      role: "Marketing Platform & Case Archive",
+      year: "2024",
+      maker: "Member One",
+      team: ["Member One", "Member Three"],
+      summary:
+        "Modular B2B marketing platform with instant URL-synced filtering and static edge caching.",
+      metrics: "0.8s global TTFB",
+      stack: ["React Router", "TypeScript", "Vite", "Edge CDN"],
+      heroImage: "/images/projects/project-09-hero.svg",
+      story: {
+        challenge:
+          "Stratum's previous CMS-heavy site suffered slow page transitions and broken shareable filter URLs for regional sales teams.",
+        approach:
+          "We re-architected the archive as a typed static bundle with URL query-param state, accessible filter chips, and crisp layout transitions.",
+        result:
+          "Global TTFB dropped below 0.8s and regional teams gained shareable, deep-linked solution views.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Iota isometric layered routing",
+          caption: "FIG 01 // Layered archive filtering views",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Iota edge latency distribution",
+          caption: "FIG 02 // Edge cache hit telemetry",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Iota regional solution cards",
+          caption: "FIG 03 // Shareable query-synced cards",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "project-kappa",
+      slug: "project-kappa",
+      index: "10",
+      title: "Project Kappa",
+      client: "Client Helix",
+      category: "design",
+      role: "Instrument UI & Accessibility Audit",
+      year: "2025",
+      maker: "Member Four",
+      team: ["Member Two", "Member Four"],
+      summary:
+        "High-contrast lab telemetry interface engineered for WCAG AA compliance under low-light laboratory conditions.",
+      metrics: "Zero a11y audit defects",
+      stack: ["WCAG 2.2 AA", "Figma", "React", "Reduced Motion"],
+      heroImage: "/images/projects/project-10-hero.svg",
+      story: {
+        challenge:
+          "Benchtop lab operators struggled with low-contrast gray text and hover-only tooltips on touch-enabled diagnostic displays.",
+        approach:
+          "We rebuilt the palette around deep navy and crisp cobalt accents, enlarged hit targets, and surfaced focus/touch metadata natively.",
+        result:
+          "Passed third-party WCAG 2.2 AA certification with zero critical findings and reduced operator input errors.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Kappa contrast and node layout",
+          caption: "FIG 01 // Diagnostic crosshair alignment",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Kappa legible tabular readout",
+          caption: "FIG 02 // Low-light typographic scale",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Kappa touch target specification",
+          caption: "FIG 03 // Keyboard & touch state matrix",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "project-lambda",
+      slug: "project-lambda",
+      index: "11",
+      title: "Project Lambda",
+      client: "Client Cobalt",
+      category: "dev",
+      role: "Interactive Pipeline Builder",
+      year: "2026",
+      maker: "Member Three",
+      team: ["Member One", "Member Three", "Member Four"],
+      summary:
+        "Visual CI/CD workflow inspector with live node diagnostics and zero-runtime-overhead SVG connectors.",
+      metrics: "52% faster incident triage",
+      stack: ["React 18", "TypeScript", "SVG", "State Machines"],
+      heroImage: "/images/projects/project-11-hero.svg",
+      story: {
+        challenge:
+          "Engineering teams could not trace failing build stages quickly inside nested log streams during release freezes.",
+        approach:
+          "We designed a deterministic stage-by-stage box stepper paired with instant log anchors and keyboard step traversal.",
+        result:
+          "Cut average deployment failure triage by 52% across 140 weekly active engineers.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Lambda horizontal pipeline stages",
+          caption: "FIG 01 // Step-by-step build stage nodes",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Lambda diagnostic summary card",
+          caption: "FIG 02 // Clean incident report layout",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Project Lambda triage speed improvement",
+          caption: "FIG 03 // Release pipeline recovery metrics",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "project-mu",
+      slug: "project-mu",
+      index: "12",
+      title: "Project Mu",
+      client: "Client Monograph",
+      category: "brand",
+      role: "Editorial Brand & Publication System",
+      year: "2024",
+      maker: "Member Two",
+      team: ["Member Two", "Member Three"],
+      summary:
+        "Digital monograph identity, grid-driven reading system, and archival index for an architectural research press.",
+      metrics: "68% higher issue retention",
+      stack: ["Editorial Grid", "Unbounded", "Inter", "Static Archive"],
+      heroImage: "/images/projects/project-12-hero.svg",
+      story: {
+        challenge:
+          "Monograph's quarterly essays lived inside static PDFs that broke completely on mobile viewports and lacked searchable citations.",
+        approach:
+          "We translated their Swiss print grid to the web using warm cream reading surfaces, numbered footnotes, and cross-linked index cards.",
+        result:
+          "Reader completion through full long-form essays jumped 68%, turning archival issues into their top referral channel.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Project Mu Swiss editorial layout",
+          caption: "FIG 01 // Long-form essay typographic grid",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Project Mu archival issue index",
+          caption: "FIG 02 // Cross-referenced citation cards",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Project Mu dark cover showcase",
+          caption: "FIG 03 // Quarterly release cover system",
+          span: "full",
+        },
+      ],
     },
   ] satisfies ProjectPlaceholder[],
   team: [

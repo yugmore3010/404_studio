@@ -31,7 +31,6 @@ import {
   type ProjectPlaceholder,
   type TeamMemberPlaceholder,
   type TeamMemberSocial,
-  type ThumbnailPattern,
 } from "@/data/content";
 import { cn } from "@/lib/cn";
 
@@ -57,98 +56,21 @@ const SOCIAL_LABELS: Record<TeamMemberSocial["platform"], string> = {
 };
 
 function ProjectThumbnail({
-  pattern,
+  src,
   index,
   title,
 }: {
-  pattern: ThumbnailPattern;
+  src: string;
   index: string;
   title: string;
 }) {
   return (
-    <div
-      role="img"
-      aria-label={`${title} visual preview`}
-      className="relative mb-5 aspect-[16/10] w-full overflow-hidden border border-line-light bg-blue-950"
-    >
-      {/* Atmospheric core glow */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-85"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 70% at 50% 90%, var(--color-brand-blue) 0%, color-mix(in srgb, var(--color-blue-900) 65%, transparent) 48%, transparent 82%)",
-        }}
+    <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden border border-line-light bg-blue-950">
+      <img
+        src={src}
+        alt={`${title} visual preview`}
+        className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
       />
-
-      {/* Pattern-specific architectural placeholder geometry */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center p-5"
-      >
-        {pattern === "grid" ? (
-          <div className="grid h-full w-full grid-cols-3 grid-rows-2 border border-line-dark">
-            <div className="border-b border-r border-line-dark" />
-            <div className="border-b border-r border-line-dark bg-brand-blue/30" />
-            <div className="border-b border-line-dark" />
-            <div className="border-r border-line-dark" />
-            <div className="border-r border-line-dark" />
-            <div className="bg-blue-300/20" />
-          </div>
-        ) : null}
-
-        {pattern === "radial" ? (
-          <div className="relative flex h-full w-full items-center justify-center border border-line-dark">
-            <div className="h-24 w-24 rounded-full border border-blue-300/50" />
-            <div className="absolute h-12 w-12 rounded-full border border-white/60 bg-brand-blue/40" />
-          </div>
-        ) : null}
-
-        {pattern === "bars" ? (
-          <div className="flex h-full w-full items-end gap-2 border border-line-dark p-3">
-            <div className="h-1/3 flex-1 bg-white/15" />
-            <div className="h-2/3 flex-1 bg-blue-300/35" />
-            <div className="h-full flex-1 bg-brand-blue/80" />
-            <div className="h-1/2 flex-1 bg-white/25" />
-          </div>
-        ) : null}
-
-        {pattern === "matrix" ? (
-          <div className="grid h-full w-full grid-cols-4 grid-rows-3 gap-1.5 border border-line-dark p-3">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  "border border-line-dark",
-                  i === 5 || i === 10
-                    ? "bg-brand-blue/70"
-                    : i % 3 === 0
-                      ? "bg-blue-300/25"
-                      : "",
-                )}
-              />
-            ))}
-          </div>
-        ) : null}
-
-        {pattern === "wave" ? (
-          <div className="flex h-full w-full flex-col justify-between border border-line-dark p-3">
-            <div className="h-px w-full bg-white/25" />
-            <div className="h-px w-4/5 self-end bg-blue-300/60" />
-            <div className="h-1.5 w-2/3 bg-brand-blue" />
-            <div className="h-px w-3/4 bg-white/25" />
-          </div>
-        ) : null}
-
-        {pattern === "frame" ? (
-          <div className="relative flex h-full w-full items-center justify-center border border-line-dark p-4">
-            <div className="h-full w-full border border-blue-300/40 bg-blue-900/40" />
-            <span className="absolute font-dot text-2xl text-white">
-              AI // {index}
-            </span>
-          </div>
-        ) : null}
-      </div>
 
       {/* Bottom telemetry bar */}
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-line-dark bg-blue-950/75 px-3 py-1.5 backdrop-blur-xs">
@@ -181,7 +103,7 @@ function ProjectMarqueeCard({
     >
       <div>
         <ProjectThumbnail
-          pattern={project.thumbnailPattern}
+          src={project.heroImage}
           index={project.index}
           title={project.title}
         />
@@ -421,14 +343,14 @@ export function HomePage() {
               className="marquee-track"
               data-playing={isAutoScrolling ? "true" : "false"}
             >
-              {SITE_CONTENT.projects.map((project) => (
+              {SITE_CONTENT.projects.slice(0, 6).map((project) => (
                 <ProjectMarqueeCard key={project.id} project={project} />
               ))}
 
               {/* Duplicate track for seamless loop when auto-scrolling */}
               {isAutoScrolling ? (
                 <div aria-hidden="true" className="flex">
-                  {SITE_CONTENT.projects.map((project) => (
+                  {SITE_CONTENT.projects.slice(0, 6).map((project) => (
                     <ProjectMarqueeCard
                       key={`${project.id}-dup`}
                       project={project}
