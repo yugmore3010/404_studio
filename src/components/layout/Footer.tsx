@@ -20,7 +20,7 @@ export function Footer() {
       className="border-t border-line-light bg-cream text-ink"
     >
       <Container tone="light">
-        <BoxGrid cols={4} tone="light">
+        <BoxGrid cols={3} tone="light">
           {/* Column 1: Brand summary */}
           <Box tone="light" padding="md" corners>
             <div className="flex flex-col justify-between gap-8">
@@ -45,11 +45,15 @@ export function Footer() {
             label="navigation"
           >
             <nav aria-label="Footer navigation" className="flex flex-col gap-3">
-              {SITE_CONTENT.nav.items.map((item) => (
+              {SITE_CONTENT.nav.items.map((item, idx) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group flex items-center justify-between border-b border-line-light pb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-ink/85 transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  className={
+                    idx === SITE_CONTENT.nav.items.length - 1
+                      ? "group flex items-center justify-between pb-1 font-mono text-xs uppercase tracking-[0.08em] text-ink/85 transition-colors hover:text-brand-blue"
+                      : "group flex items-center justify-between border-b border-line-light pb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-ink/85 transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  }
                 >
                   <span>
                     <span className="mr-2 text-ink/40">{item.number}</span>
@@ -61,45 +65,10 @@ export function Footer() {
                   />
                 </Link>
               ))}
-              {import.meta.env.DEV ? (
-                <Link
-                  to={SITE_CONTENT.nav.styleguideLink.to}
-                  className="group flex items-center justify-between pt-1 font-mono text-xs uppercase tracking-[0.08em] text-brand-blue transition-colors hover:text-blue-700"
-                >
-                  <span>
-                    <span className="mr-2 text-brand-blue/50">05</span>
-                    {SITE_CONTENT.nav.styleguideLink.label}
-                  </span>
-                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                </Link>
-              ) : null}
             </nav>
           </Box>
 
-          {/* Column 3: Socials */}
-          <Box tone="light" padding="md" label="connect">
-            <ul className="flex flex-col gap-3">
-              {SITE_CONTENT.footer.socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="group flex items-center justify-between border-b border-line-light pb-2.5 transition-colors hover:border-brand-blue"
-                  >
-                    <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink/85 group-hover:text-brand-blue">
-                      {social.label}
-                    </span>
-                    <span className="font-code text-[11px] text-ink/50 group-hover:text-brand-blue">
-                      {social.handle}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Box>
-
-          {/* Column 4: Direct & Back to Top */}
+          {/* Column 3: Direct & Back to Top */}
           <Box tone="light" padding="md" label="direct" corners>
             <div className="flex h-full flex-col justify-between gap-8">
               <div>

@@ -2,11 +2,10 @@ import { useId, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Loader2,
   Mail,
-  MessageCircle,
+  Phone,
 } from "lucide-react";
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import { Container } from "@/components/layout/Container";
@@ -21,19 +20,23 @@ interface ContactFormValues {
   name: string;
   email: string;
   projectType: string;
-  budget: string;
   message: string;
+  botcheck: string;
 }
 
 type FormErrors = Partial<Record<keyof ContactFormValues, string>>;
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+// Web3Forms access keys are public client identifiers; env var takes precedence when configured.
+const DEFAULT_WEB3FORMS_ACCESS_KEY = "d4effc22-350c-4b5c-842e-1c902af312ed";
+
 const INITIAL_VALUES: ContactFormValues = {
   name: "",
   email: "",
   projectType: SITE_CONTENT.contactPage.projectTypes[0],
-  budget: SITE_CONTENT.contactPage.budgets[1],
   message: "",
+  botcheck: "",
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,9 +53,6 @@ function validateForm(values: ContactFormValues): FormErrors {
   if (!values.projectType) {
     errors.projectType = "Select a project discipline.";
   }
-  if (!values.budget) {
-    errors.budget = "Select an estimated budget range.";
-  }
   if (values.message.trim().length < 10) {
     errors.message = "Share at least 10 characters about your project scope.";
   }
@@ -61,25 +61,55 @@ function validateForm(values: ContactFormValues): FormErrors {
 }
 
 /**
- * Placeholder async submission handler.
- * TODO: Connect this handler to Formspree (e.g. `fetch("https://formspree.io/f/YOUR_FORM_ID", ...)`)
- * or a Resend serverless endpoint (e.g. `fetch("/api/contact", { method: "POST", body: JSON.stringify(payload) })`).
+ * Sends the project brief via Web3Forms (static zero-backend delivery).
+ * Requires `VITE_WEB3FORMS_ACCESS_KEY` in `.env.local` and Vercel Environment Variables.
  */
 async function submitContactInquiry(
   payload: ContactFormValues,
 ): Promise<{ ok: boolean }> {
-  await new Promise((resolve) => setTimeout(resolve, 650));
+  const accessKey =
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ||
+    DEFAULT_WEB3FORMS_ACCESS_KEY;
 
-  // Allows verifying error state deterministically during QA without external network calls
-  if (payload.message.toLowerCase().includes("[simulate-error]")) {
-    throw new Error("Simulated delivery failure. Please retry or email directly.");
+  const formData = new FormData();
+  formData.append("access_key", accessKey);
+  formData.append(
+    "subject",
+    `New ${SITE_CONTENT.brand.name} inquiry from ${payload.name.trim()} — ${payload.projectType}`,
+  );
+  formData.append("from_name", SITE_CONTENT.brand.name);
+  formData.append("name", payload.name.trim());
+  formData.append("email", payload.email.trim());
+  formData.append("replyto", payload.email.trim());
+  formData.append("project_type", payload.projectType);
+  formData.append("message", payload.message.trim());
+  if (payload.botcheck) {
+    formData.append("botcheck", payload.botcheck);
+  }
+
+  // Pass native FormData without manual Content-Type headers so the browser avoids CORS preflight issues.
+  const response = await fetch(WEB3FORMS_ENDPOINT, {
+    method: "POST",
+    body: formData,
+  });
+
+  const data = (await response.json().catch(() => null)) as {
+    success?: boolean;
+    message?: string;
+  } | null;
+
+  if (!response.ok || !data?.success) {
+    throw new Error(
+      data?.message ||
+        `Unable to send your brief right now. Please email ${SITE_CONTENT.brand.email} directly.`,
+    );
   }
 
   return { ok: true };
 }
 
 export function ContactPage() {
-  const { contactPage, brand, footer } = SITE_CONTENT;
+  const { contactPage, brand } = SITE_CONTENT;
   const formId = useId();
 
   usePageMeta({
@@ -120,7 +150,6 @@ export function ContactPage() {
       name: true,
       email: true,
       projectType: true,
-      budget: true,
       message: true,
     });
 
@@ -206,38 +235,19 @@ export function ContactPage() {
                   </div>
                 </Box>
 
-                <Box
-                  tone="dark"
-                  padding="sm"
-                  label="whatsapp"
-                  href={brand.whatsappHref}
-                >
-                  <div className="flex items-center gap-3">
-                    <MessageCircle
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-blue-300"
-                    />
-                    <span className="font-mono text-sm uppercase tracking-[0.06em] text-white">
-                      {brand.whatsapp}
-                    </span>
-                  </div>
-                </Box>
-
-                <Box tone="dark" padding="sm" corners label="socials">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {footer.socials.map((social) => (
+                <Box tone="dark" padding="sm" corners label="contact">
+                  <div className="flex flex-col gap-2.5">
+                    {brand.phones.map((phone) => (
                       <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="group/soc flex items-center justify-between border border-line-dark bg-blue-950/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/85 transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+                        key={phone.label}
+                        href={phone.href}
+                        className="inline-flex items-center gap-3 font-mono text-sm tracking-[0.06em] text-white transition-colors hover:text-blue-300"
                       >
-                        <span>{social.label}</span>
-                        <ArrowUpRight
+                        <Phone
                           aria-hidden="true"
-                          className="h-3.5 w-3.5 text-blue-300 group-hover/soc:text-white"
+                          className="h-4 w-4 shrink-0 text-blue-300"
                         />
+                        <span>{phone.label}</span>
                       </a>
                     ))}
                   </div>
@@ -277,8 +287,8 @@ export function ContactPage() {
                       Thanks, {values.name}. We will reply shortly.
                     </h2>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-ink/80">
-                      Your inquiry regarding <strong>{values.projectType}</strong> ({values.budget})
-                      is logged. For urgent timelines, reach us directly at{" "}
+                      Your inquiry regarding <strong>{values.projectType}</strong> is logged. For
+                      urgent timelines, reach us directly at{" "}
                       <a
                         href={`mailto:${brand.email}`}
                         className="font-medium text-brand-blue underline underline-offset-4"
@@ -297,6 +307,19 @@ export function ContactPage() {
                   </div>
                 ) : (
                   <form noValidate onSubmit={handleSubmit} className="space-y-6">
+                    {/* Web3Forms honeypot field for basic bot filtering */}
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      checked={Boolean(values.botcheck)}
+                      onChange={(e) =>
+                        handleFieldChange("botcheck", e.target.checked ? "1" : "")
+                      }
+                      className="hidden"
+                    />
                     {status === "error" ? (
                       <div
                         role="alert"
@@ -389,56 +412,30 @@ export function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="grid gap-6 sm:grid-cols-2">
-                      {/* Project Type */}
-                      <div>
-                        <label
-                          htmlFor={`${formId}-projectType`}
-                          className="mb-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink/75"
-                        >
-                          Project type
-                        </label>
-                        <select
-                          id={`${formId}-projectType`}
-                          name="projectType"
-                          value={values.projectType}
-                          onChange={(e) =>
-                            handleFieldChange("projectType", e.target.value)
-                          }
-                          onBlur={() => handleBlur("projectType")}
-                          className={cn(inputBaseClass, "border-line-light")}
-                        >
-                          {contactPage.projectTypes.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      {/* Budget */}
-                      <div>
-                        <label
-                          htmlFor={`${formId}-budget`}
-                          className="mb-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink/75"
-                        >
-                          Budget range
-                        </label>
-                        <select
-                          id={`${formId}-budget`}
-                          name="budget"
-                          value={values.budget}
-                          onChange={(e) => handleFieldChange("budget", e.target.value)}
-                          onBlur={() => handleBlur("budget")}
-                          className={cn(inputBaseClass, "border-line-light")}
-                        >
-                          {contactPage.budgets.map((budget) => (
-                            <option key={budget} value={budget}>
-                              {budget}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    {/* Project Type */}
+                    <div>
+                      <label
+                        htmlFor={`${formId}-projectType`}
+                        className="mb-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink/75"
+                      >
+                        Project type
+                      </label>
+                      <select
+                        id={`${formId}-projectType`}
+                        name="projectType"
+                        value={values.projectType}
+                        onChange={(e) =>
+                          handleFieldChange("projectType", e.target.value)
+                        }
+                        onBlur={() => handleBlur("projectType")}
+                        className={cn(inputBaseClass, "border-line-light")}
+                      >
+                        {contactPage.projectTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     {/* Message */}

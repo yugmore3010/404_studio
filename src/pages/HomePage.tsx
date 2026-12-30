@@ -1,11 +1,8 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Activity,
   ArrowRight,
-  ArrowUpRight,
   Code2,
-  Cpu,
   Globe,
   Layers,
   Mail,
@@ -16,7 +13,6 @@ import {
   Plus,
 } from "lucide-react";
 import { GradientBackdrop } from "@/components/GradientBackdrop";
-import { MemberPortrait, MemberSocialLinks } from "@/components/MemberPortrait";
 import { Container } from "@/components/layout/Container";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { Box, BoxGrid } from "@/components/ui/Box";
@@ -36,8 +32,6 @@ const CAPABILITY_ICONS: Record<CapabilityIconName, typeof Globe> = {
   "pen-tool": PenTool,
   layers: Layers,
   code: Code2,
-  activity: Activity,
-  cpu: Cpu,
 };
 
 function ProjectThumbnail({
@@ -128,7 +122,6 @@ export function HomePage() {
     statement,
     capabilities,
     statsBand,
-    teamPreview,
     process,
     faq,
     ctaBand,
@@ -166,15 +159,6 @@ export function HomePage() {
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Button to={hero.primaryCta.to} variant="primary" size="lg">
                   {hero.primaryCta.label}
-                </Button>
-                <Button
-                  to={hero.secondaryCta.to}
-                  variant="ghost"
-                  tone="dark"
-                  size="lg"
-                  withArrow
-                >
-                  {hero.secondaryCta.label}
                 </Button>
               </div>
             </Reveal>
@@ -335,7 +319,7 @@ export function HomePage() {
         </Container>
       </GradientBackdrop>
 
-      {/* 4. CAPABILITIES — 2x3 BOX GRID (CREAM) */}
+      {/* 4. CAPABILITIES — 4-COLUMN BOX GRID (CREAM) */}
       <section
         aria-labelledby="capabilities-heading"
         data-surface="light"
@@ -362,7 +346,7 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          <BoxGrid cols="2-3" tone="light">
+          <BoxGrid cols={4} tone="light">
             {capabilities.items.map((item, idx) => {
               const Icon = CAPABILITY_ICONS[item.icon];
               return (
@@ -442,92 +426,7 @@ export function HomePage() {
         </Container>
       </GradientBackdrop>
 
-      {/* 6. TEAM PREVIEW — 4 MEMBER BOXES (CREAM) */}
-      <section
-        aria-labelledby="team-preview-heading"
-        data-surface="light"
-        className="border-t border-line-light bg-cream py-20 text-ink sm:py-24"
-      >
-        <Container tone="light">
-          <div className="flex flex-col justify-between gap-6 border-b border-line-light px-6 py-10 sm:px-10 lg:flex-row lg:items-end">
-            <Reveal index={0}>
-              <SectionLabel tone="light" index={teamPreview.index}>
-                {teamPreview.eyebrow}
-              </SectionLabel>
-              <h2
-                id="team-preview-heading"
-                className="mt-4 font-display text-3xl tracking-[-0.02em] text-ink sm:text-5xl"
-              >
-                <span className="font-light">{teamPreview.headlineLight}</span>{" "}
-                <span className="font-bold">{teamPreview.headlineBold}</span>
-              </h2>
-              <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-ink/75 sm:text-base">
-                {teamPreview.subtext}
-              </p>
-            </Reveal>
-
-            <Reveal index={1}>
-              <Button
-                to={teamPreview.ctaTo}
-                variant="outline"
-                tone="light"
-                size="md"
-              >
-                {teamPreview.ctaLabel}
-              </Button>
-            </Reveal>
-          </div>
-
-          {/* 5 equal columns on >=1280px, 3+2 stretched on tablet, 1 column on mobile */}
-          <div
-            data-tone="light"
-            className="box-grid grid-cols-1 sm:grid-cols-6 xl:grid-cols-5"
-          >
-            {SITE_CONTENT.team.map((member, idx) => (
-              <Reveal
-                key={member.id}
-                index={idx}
-                className={cn(
-                  "h-full",
-                  idx < 3
-                    ? "sm:col-span-2 xl:col-span-1"
-                    : "sm:col-span-3 xl:col-span-1",
-                )}
-              >
-                <Box
-                  as="article"
-                  tone="light"
-                  padding="sm"
-                  corners
-                  label="principal"
-                  index={member.index}
-                  className="h-full hover:border-brand-blue"
-                >
-                  <div>
-                    <MemberPortrait member={member} className="mb-6" />
-                    <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-ink xl:text-xl">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-brand-blue">
-                      {member.role}
-                    </p>
-                    <p className="mt-3 font-sans text-xs leading-relaxed text-ink/75">
-                      {member.focus}
-                    </p>
-                  </div>
-
-                  <MemberSocialLinks
-                    member={member}
-                    className="mt-6 border-t border-line-light pt-4"
-                  />
-                </Box>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 7. PROCESS — STEP 01 TO STEP 05 STEPPER (DARK) */}
+      {/* 6. PROCESS — STEP 01 TO STEP 05 STEPPER (DARK) */}
       <GradientBackdrop
         variant="section"
         className="border-t border-line-dark py-20 sm:py-24"
@@ -772,33 +671,6 @@ export function HomePage() {
                 </Button>
               </div>
             </Reveal>
-          </div>
-
-          {/* Prefer to chat? Social Links Bar */}
-          <div className="border-t border-line-dark">
-            <div className="flex flex-col justify-between gap-4 px-6 py-6 sm:px-10 lg:flex-row lg:items-center">
-              <span className="font-mono text-xs uppercase tracking-[0.08em] text-blue-300">
-                [ {ctaBand.chatLabel} ]
-              </span>
-
-              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
-                {SITE_CONTENT.footer.socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="group inline-flex items-center justify-between gap-3 rounded-xs border border-line-dark bg-blue-950/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:border-brand-blue hover:bg-brand-blue"
-                  >
-                    <span>{social.label}</span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 text-blue-300 transition-transform duration-150 group-hover:text-white motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                    />
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </Container>
       </GradientBackdrop>

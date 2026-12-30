@@ -82,7 +82,7 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-4 md:flex"
           >
             {SITE_CONTENT.nav.items.map((item) => {
               const isActive =
@@ -92,13 +92,16 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-150",
+                    "rounded-xs border px-2.5 py-1 font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-150",
                     isActive
-                      ? "text-brand-blue"
+                      ? isDarkSurface
+                        ? "border-white bg-white font-medium text-brand-blue"
+                        : "border-brand-blue bg-white font-medium text-brand-blue"
                       : isDarkSurface
-                        ? "text-white/80 hover:text-white"
-                        : "text-ink/75 hover:text-ink",
+                        ? "border-transparent text-white/80 hover:border-line-dark hover:text-white"
+                        : "border-transparent text-ink/75 hover:border-line-light hover:text-ink",
                   )}
                 >
                   {item.label}
@@ -181,39 +184,58 @@ export function Navbar({ tone = "dark" }: NavbarProps) {
             {/* Big Unbounded Numbered Links */}
             <Container tone="dark" className="flex-1 overflow-y-auto">
               <nav aria-label="Mobile primary" className="flex flex-col">
-                {SITE_CONTENT.nav.items.map((item, idx) => (
-                  <motion.div
-                    key={item.to}
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0, y: 12 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.24,
-                      delay: prefersReducedMotion ? 0 : idx * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="border-b border-line-dark"
-                  >
-                    <Link
-                      to={item.to}
-                      onClick={() => setMobileOpen(false)}
-                      className="group flex items-baseline justify-between px-4 py-6 transition-colors hover:bg-brand-blue/15"
+                {SITE_CONTENT.nav.items.map((item, idx) => {
+                  const isActive =
+                    location.pathname === item.to ||
+                    (item.to !== "/" &&
+                      location.pathname.startsWith(`${item.to}/`));
+                  return (
+                    <motion.div
+                      key={item.to}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 12 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.24,
+                        delay: prefersReducedMotion ? 0 : idx * 0.04,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="border-b border-line-dark"
                     >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs uppercase tracking-[0.08em] text-blue-300">
-                          {item.number}
+                      <Link
+                        to={item.to}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => setMobileOpen(false)}
+                        className="group flex items-baseline justify-between px-4 py-6 transition-colors hover:bg-brand-blue/15"
+                      >
+                        <div className="flex items-baseline gap-4">
+                          <span className="font-mono text-xs uppercase tracking-[0.08em] text-blue-300">
+                            {item.number}
+                          </span>
+                          <span
+                            className={cn(
+                              "font-display text-3xl font-light tracking-[-0.02em] group-hover:text-blue-300",
+                              isActive ? "font-medium text-white" : "text-white",
+                            )}
+                          >
+                            {item.label}
+                          </span>
+                        </div>
+                        <span
+                          className={cn(
+                            "font-mono text-[11px] uppercase tracking-[0.08em]",
+                            isActive
+                              ? "rounded-xs border border-white bg-white px-2 py-0.5 text-brand-blue"
+                              : "text-white/40 group-hover:text-white",
+                          )}
+                        >
+                          {isActive ? "[ active ]" : "[ open ]"}
                         </span>
-                        <span className="font-display text-3xl font-light tracking-[-0.02em] text-white group-hover:text-blue-300">
-                          {item.label}
-                        </span>
-                      </div>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/40 group-hover:text-white">
-                        [ open ]
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
               </nav>
 
               <div className="p-4 pt-8">

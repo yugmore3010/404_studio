@@ -205,7 +205,7 @@ export function TeamPage() {
                         >
                           <span>{project.index}</span>
                           <span className="text-[10px] text-white/45 group-hover:text-blue-300">
-                            {project.title.replace("Project ", "")}
+                            {project.shortTitle}
                           </span>
                         </Link>
                       </th>

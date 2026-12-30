@@ -40,7 +40,8 @@ The `"404 Studio"` wordmark uses `font-brand`, currently configured with `Unboun
    - **Framework Preset:** `Vite`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-3. [vercel.json](vercel.json) is already configured with an SPA rewrite (`/(.*) -> /index.html`) so client-side routes (`/work`, `/work/:slug`, `/team`, `/studio`, `/contact`) work on direct navigation and refresh.
+3. Add the environment variable `VITE_WEB3FORMS_ACCESS_KEY` in **Vercel → Project Settings → Environment Variables** (see `.env.example`) so the contact form submits live inquiries.
+4. [vercel.json](vercel.json) is already configured with an SPA rewrite (`/(.*) -> /index.html`) so client-side routes (`/work`, `/work/:slug`, `/team`, `/studio`, `/contact`) work on direct navigation and refresh.
 
 ---
 
@@ -61,5 +62,8 @@ All brand copy, projects, team members, contact details, and navigation live in 
 1. Edit or append a `TeamMemberPlaceholder` object in `SITE_CONTENT.team` in `src/data/content.ts` (`id`, `slug`, `index`, `name`, `role`, `focus`, `bio`, `skills`, `selectedProjectSlugs`, `initials`, `portraitSeed`, `socials`).
 2. Reference that member's `name` inside `team` on any project in `SITE_CONTENT.projects` to automatically populate the **"Who Made What"** contribution matrix on `/team`.
 
-### 4. Connecting the Contact Form
-Open `src/pages/ContactPage.tsx` and replace the placeholder `submitContactInquiry` function (marked with `TODO`) with your Formspree endpoint or Resend serverless API route.
+### 4. Connecting the Contact Form (Web3Forms)
+[src/pages/ContactPage.tsx](src/pages/ContactPage.tsx) submits inquiries to `https://api.web3forms.com/submit` using `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY`:
+1. Generate a free access key at `https://web3forms.com/` for `team5.studio404@gmail.com`.
+2. Copy `.env.example` to `.env.local` and set `VITE_WEB3FORMS_ACCESS_KEY=<your-key>` for local testing.
+3. Add `VITE_WEB3FORMS_ACCESS_KEY` in Vercel Environment Variables and redeploy.

@@ -3,11 +3,11 @@ import { ArrowLeft } from "lucide-react";
 import { GradientBackdrop } from "@/components/GradientBackdrop";
 import { Container } from "@/components/layout/Container";
 import { Box, BoxGrid } from "@/components/ui/Box";
+import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
 import { SITE_CONTENT } from "@/data/content";
-import { cn } from "@/lib/cn";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -98,6 +98,20 @@ export function WorkDetailPage() {
               <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
                 {project.summary}
               </p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Button
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  variant="primary"
+                  size="md"
+                >
+                  Visit live site
+                </Button>
+                <span className="font-code text-xs text-blue-300/80">
+                  {project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                </span>
+              </div>
             </Reveal>
 
             {/* Large Hero Image Placeholder */}
@@ -134,7 +148,7 @@ export function WorkDetailPage() {
             </SectionLabel>
           </div>
 
-          <BoxGrid cols={4} tone="light">
+          <BoxGrid cols={3} tone="light">
             <Box tone="light" padding="sm" label="client">
               <p className="font-display text-lg font-medium tracking-[-0.02em] text-ink">
                 {project.client}
@@ -149,13 +163,6 @@ export function WorkDetailPage() {
               <p className="font-sans text-sm font-bold leading-snug text-ink">
                 {project.role}
               </p>
-            </Box>
-            <Box tone="light" padding="sm" label="team">
-              <ul className="space-y-1 font-mono text-xs uppercase tracking-[0.06em] text-ink/85">
-                {project.team.map((member) => (
-                  <li key={member}>{member}</li>
-                ))}
-              </ul>
             </Box>
           </BoxGrid>
 
@@ -205,61 +212,6 @@ export function WorkDetailPage() {
               </Reveal>
             ))}
           </BoxGrid>
-
-          {/* Mixed-Size Image Gallery */}
-          <div className="border-b border-line-light px-6 pt-16 pb-8 sm:px-10">
-            <Reveal>
-              <SectionLabel tone="light" index="03">
-                visual artifacts
-              </SectionLabel>
-              <h2 className="mt-4 font-display text-3xl tracking-[-0.02em] text-ink sm:text-4xl">
-                <span className="font-light">System</span>{" "}
-                <span className="font-bold">Deliverables</span>
-              </h2>
-            </Reveal>
-          </div>
-
-          <div
-            data-tone="light"
-            className="box-grid grid-cols-1 lg:grid-cols-12"
-          >
-            {project.gallery.map((item, idx) => {
-              const spanClass =
-                item.span === "full"
-                  ? "lg:col-span-12"
-                  : item.span === "wide"
-                    ? "lg:col-span-7"
-                    : "lg:col-span-5";
-
-              return (
-                <Reveal
-                  key={`${item.caption}-${idx}`}
-                  index={idx}
-                  className={cn("h-full", spanClass)}
-                >
-                  <Box tone="light" padding="sm" corners className="h-full">
-                    <div className="overflow-hidden border border-line-light bg-blue-950">
-                      <img
-                        src={item.src}
-                        alt={item.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className={cn(
-                          "w-full object-cover",
-                          item.span === "full"
-                            ? "aspect-[16/8]"
-                            : "aspect-[16/10]",
-                        )}
-                      />
-                    </div>
-                    <p className="mt-4 font-code text-xs text-ink/70">
-                      {item.caption}
-                    </p>
-                  </Box>
-                </Reveal>
-              );
-            })}
-          </div>
         </Container>
       </section>
 

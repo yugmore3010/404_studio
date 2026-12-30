@@ -36,6 +36,7 @@ export interface ProjectPlaceholder {
   slug: string;
   index: string;
   title: string;
+  shortTitle: string;
   client: string;
   category: ProjectCategory;
   role: string;
@@ -45,6 +46,7 @@ export interface ProjectPlaceholder {
   summary: string;
   metrics: string;
   stack: string[];
+  liveUrl: string;
   heroImage: string;
   story: ProjectStory;
   gallery: ProjectGalleryItem[];
@@ -61,9 +63,7 @@ export type CapabilityIconName =
   | "globe"
   | "pen-tool"
   | "layers"
-  | "code"
-  | "activity"
-  | "cpu";
+  | "code";
 
 export interface CapabilityPlaceholder {
   index: string;
@@ -156,17 +156,21 @@ export const SITE_CONTENT = {
     tagline: "Digital Systems & Creative Engineering",
     description:
       "An independent creative technology studio crafting resilient web platforms, design systems, and tactile digital products.",
-    email: "hello@404studio.com",
-    whatsapp: "+1 (514) 555-0148",
-    whatsappHref: "https://wa.me/15145550148",
+    email: "team5.studio404@gmail.com",
+    whatsapp: "98679 52577",
+    whatsappHref: "https://wa.me/919867952577",
+    phones: [
+      { label: "98679 52577", href: "tel:+919867952577" },
+      { label: "86919 23722", href: "tel:+918691923722" },
+    ],
     location: "Montreal / Zurich — Remote",
     coordinates: "45.5017° N / 73.5673° W",
     copyrightYear: "2026",
   },
   nav: {
     items: [
-      { number: "01", label: "Work", to: "/work" },
-      { number: "02", label: "Team", to: "/team" },
+      { number: "01", label: "Home", to: "/" },
+      { number: "02", label: "Work", to: "/work" },
       { number: "03", label: "Studio", to: "/studio" },
       { number: "04", label: "Contact", to: "/contact" },
     ] satisfies NavItem[],
@@ -196,7 +200,7 @@ export const SITE_CONTENT = {
         to: "/team",
       },
       facts: [
-        { text: "12 projects" },
+        { text: "10 projects" },
         { text: "5 makers" },
         { text: "since 2024" },
         { text: "2 timezones" },
@@ -245,7 +249,7 @@ export const SITE_CONTENT = {
       headlineLight: "Core",
       headlineBold: "Disciplines",
       subtext:
-        "Six integrated practices connecting visual direction directly to production code.",
+        "Four integrated practices connecting visual direction directly to production code.",
       items: [
         {
           index: "01",
@@ -278,22 +282,6 @@ export const SITE_CONTENT = {
           description:
             "Type-safe React, TypeScript, and edge-ready frontend engineering built for longevity.",
           icon: "code",
-        },
-        {
-          index: "05",
-          tag: "motion",
-          title: "Motion",
-          description:
-            "Compositor-first interactions, tactile micro-transitions, and reduced-motion discipline.",
-          icon: "activity",
-        },
-        {
-          index: "06",
-          tag: "ai",
-          title: "AI",
-          description:
-            "Applied LLM workflows, structured interfaces, and evaluation-driven agent experiences.",
-          icon: "cpu",
         },
       ] satisfies CapabilityPlaceholder[],
     },
@@ -344,7 +332,7 @@ export const SITE_CONTENT = {
       ctaTo: "/team",
     },
     process: {
-      index: "06",
+      index: "05",
       eyebrow: "process",
       headlineLight: "Step 01",
       headlineBold: "to Step 05",
@@ -389,7 +377,7 @@ export const SITE_CONTENT = {
       ] satisfies ProcessStepItem[],
     },
     faq: {
-      index: "07",
+      index: "06",
       eyebrow: "faq",
       headlineLight: "Working",
       headlineBold: "Questions",
@@ -429,7 +417,7 @@ export const SITE_CONTENT = {
       ] satisfies FaqItem[],
     },
     ctaBand: {
-      index: "08",
+      index: "07",
       eyebrow: "start a build",
       headlineLight: "Have a system",
       headlineBold: "worth engineering?",
@@ -443,7 +431,7 @@ export const SITE_CONTENT = {
     headlineLight: "Selected",
     headlineBold: "Work.",
     subtext:
-      "Twelve production builds across web platforms, design systems, technical brand identities, and frontend engineering.",
+      "Ten production builds across web platforms, design systems, technical brand identities, and frontend engineering.",
   },
   footer: {
     heading: "Ready to engineer what comes next?",
@@ -481,547 +469,471 @@ export const SITE_CONTENT = {
   ] satisfies StatPlaceholder[],
   projects: [
     {
-      id: "project-alpha",
-      slug: "project-alpha",
+      id: "jay-engineers",
+      slug: "jay-engineers",
       index: "01",
-      title: "Project Alpha",
-      client: "Client Northwind",
+      title: "Jay Engineers",
+      shortTitle: "JAY",
+      client: "Jay Engineers",
       category: "web",
-      role: "Web Architecture & Telemetry UI",
+      role: "Industrial Web Flagship & 3D Asset Showcase",
       year: "2026",
       maker: "Abhishek Yadav",
       team: ["Abhishek Yadav", "Sanjeev Aluwala"],
       summary:
-        "Modular telemetry console and multi-brand flagship engineered for high-frequency logistics operators.",
-      metrics: "38% faster task completion",
-      stack: ["React 18", "TypeScript", "Tailwind v4", "WebSockets"],
-      heroImage: "/images/projects/project-01-hero.svg",
+        "Offshore and industrial contracting platform presenting 25+ years of thermal insulation, cladding, FRP-GRE coating, and protective painting.",
+      metrics: "25+ yrs field credibility · 52+ clients",
+      stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+      liveUrl: "https://jayengineers.vercel.app/",
+      heroImage: "/images/projects/jay-engineers.jpg",
       story: {
         challenge:
-          "Northwind's legacy dispatch portal fragmented live fleet telemetry across four slow views, forcing operators to switch tabs during peak routing windows.",
+          "Jay Engineers needed to elevate decades of refinery and offshore contracting credibility into a clear, procurement-ready web flagship.",
         approach:
-          "We unified the command surface onto a 12-column ruled grid with keyboard-driven filtering, streaming status cells, and strict color-token contrast.",
+          "We structured the landing architecture around an interactive industrial plant scene, core service callouts, client credibility counters, and frictionless enquiry routing.",
         result:
-          "Dispatchers cut route-resolution time by 38% in field trials while maintaining sub-100ms interaction latency on mid-tier hardware.",
+          "Positioned the firm with structured service definition across insulation, cladding, and protective systems for industrial buyers across India.",
       },
       gallery: [
         {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Alpha modular console grid architecture",
-          caption: "FIG 01 // Multi-pane dispatch workspace layout",
+          src: "/images/projects/jay-engineers.jpg",
+          alt: "Jay Engineers homepage interactive industrial showcase",
+          caption: "FIG 01 // Interactive industrial scene & core capabilities",
           span: "wide",
         },
         {
           src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Alpha live latency telemetry ring",
-          caption: "FIG 02 // Real-time throughput curve",
+          alt: "Jay Engineers capability taxonomy architecture",
+          caption: "FIG 02 // Service line classification & metrics",
           span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-ui.svg",
-          alt: "Project Alpha light editorial reporting view",
-          caption: "FIG 03 // Print-ready operator summary cards",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Alpha typographic scale specification",
-          caption: "FIG 04 // Tabular mono hierarchy & alert states",
-          span: "wide",
-        },
-      ],
-    },
-    {
-      id: "project-beta",
-      slug: "project-beta",
-      index: "02",
-      title: "Project Beta",
-      client: "Client Meridian",
-      category: "design",
-      role: "Design System & Configurator UX",
-      year: "2026",
-      maker: "Yug More",
-      team: ["Yug More", "Sangram Ghorpade"],
-      summary:
-        "Editorial commerce architecture and interactive hardware configurator built on a strict typographic grid.",
-      metrics: "1.1s LCP across mobile",
-      stack: ["Figma Tokens", "React", "Framer Motion", "CSS Grid"],
-      heroImage: "/images/projects/project-02-hero.svg",
-      story: {
-        challenge:
-          "Meridian needed one cohesive design language spanning editorial launches, technical spec sheets, and a custom modular hardware builder.",
-        approach:
-          "We authored 64 semantic tokens, built interactive specification tables, and paired crisp line borders with zero-shift motion previews.",
-        result:
-          "Checkout completion rose 27% on mobile and engineering onboarding time dropped by half across three product squads.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Beta editorial typography specimen",
-          caption: "FIG 01 // Display and mono spec sheet pairing",
-          span: "wide",
         },
         {
           src: "/images/projects/gallery-system.svg",
-          alt: "Project Beta component token matrix",
-          caption: "FIG 02 // Dark-surface configurator shell",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Beta Core Web Vitals benchmark",
-          caption: "FIG 03 // Mobile LCP optimization profile",
+          alt: "Jay Engineers procurement inquiry flow",
+          caption: "FIG 03 // Client roster & technical RFQ capture",
           span: "full",
         },
       ],
     },
     {
-      id: "project-gamma",
-      slug: "project-gamma",
+      id: "abhishek-portfolio",
+      slug: "abhishek-portfolio",
+      index: "02",
+      title: "Abhishek Yadav Portfolio",
+      shortTitle: "ABHI",
+      client: "Abhishek Yadav",
+      category: "dev",
+      role: "Systems Engineering & Data Science Portfolio",
+      year: "2026",
+      maker: "Abhishek Yadav",
+      team: ["Abhishek Yadav", "Sangram Ghorpade"],
+      summary:
+        "Technical personal portfolio unifying full-stack product engineering, Python data pipelines, SQL analytics, Power BI, and applied AI workflows.",
+      metrics: "Data -> AI -> Product architecture",
+      stack: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
+      liveUrl: "https://abhi-pf-delta.vercel.app/",
+      heroImage: "/images/projects/abhi-portfolio.jpg",
+      story: {
+        challenge:
+          "Conventional developer resumes rarely communicate how data analytics, backend APIs, and frontend product craft come together in production.",
+        approach:
+          "We crafted a dark technical command-center layout pairing live telemetry cards, categorized skill matrices, and deep-linked engineering case studies.",
+        result:
+          "Delivered a crisp, fast-loading portfolio with clear recruiter scanning across software development, data analysis, and AI tooling.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/abhi-portfolio.jpg",
+          alt: "Abhishek Yadav dark engineering portfolio hero",
+          caption: "FIG 01 // Data-to-product hero & telemetry module",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Full-stack and data science capability grid",
+          caption: "FIG 02 // Multi-discipline engineering taxonomy",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Resume and case-study index typography",
+          caption: "FIG 03 // Structured technical credentials layout",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "zelvia-health",
+      slug: "zelvia-health",
       index: "03",
-      title: "Project Gamma",
-      client: "Client Solis",
-      category: "brand",
-      role: "Brand Identity & Docs Portal",
+      title: "Zelvia Health",
+      shortTitle: "ZELVIA",
+      client: "Zelvia Health",
+      category: "web",
+      role: "Home Healthcare Platform & Dispatch UI",
+      year: "2026",
+      maker: "Sanjeev Aluwala",
+      team: ["Sanjeev Aluwala", "Yug More", "Siddesh More"],
+      summary:
+        "Unified home-care platform connecting families with verified doctors, nurses, physiotherapists, lab diagnostics, medicines, and 24/7 ambulance dispatch.",
+      metrics: "100% verified clinicians · single care hub",
+      stack: ["React", "TypeScript", "Tailwind CSS", "Care Booking UX"],
+      liveUrl: "https://zelvia.health/",
+      heroImage: "/images/projects/zelvia-health.jpg",
+      story: {
+        challenge:
+          "Families managing elder care and post-operative recovery often juggle disconnected providers for home nursing, diagnostics, and doctor visits.",
+        approach:
+          "We designed an approachable, trust-led booking interface highlighting role-matched verified clinicians, fast search, and immediate emergency access.",
+        result:
+          "Unified physiotherapy, skilled nursing, diagnostics, and pharmacy workflows into one coherent patient and family journey.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/zelvia-health.jpg",
+          alt: "Zelvia Health home healthcare platform hero",
+          caption: "FIG 01 // Care search & verified clinician trust bar",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Zelvia Health service booking flow",
+          caption: "FIG 02 // Home nursing, rehab, and doctor scheduling",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Zelvia Health dispatch and verification system",
+          caption: "FIG 03 // Fast at-home care coordination overview",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "constructionos-ai",
+      slug: "constructionos-ai",
+      index: "04",
+      title: "ConstructionOS AI",
+      shortTitle: "CONST.OS",
+      client: "ConstructionOS AI",
+      category: "design",
+      role: "Real Estate OS UI & Milestone Tracker",
+      year: "2026",
+      maker: "Sangram Ghorpade",
+      team: ["Abhishek Yadav", "Sangram Ghorpade"],
+      summary:
+        "Architectural real-estate operating system tracking 12 active developments, live milestone progress, flat availability, and transparent pricing.",
+      metrics: "96% on-time milestones · 2.4M sq ft tracked",
+      stack: ["React", "TypeScript", "Design System", "Vercel"],
+      liveUrl: "https://constructionos-ai.vercel.app/",
+      heroImage: "/images/projects/constructionos-ai.jpg",
+      story: {
+        challenge:
+          "Homebuyers and institutional stakeholders lacked transparent visibility into construction progress, RERA readiness, and real-time unit inventory.",
+        approach:
+          "We paired calm architectural elevation aesthetics with live project telemetry cards, completion percentages, and structured flat discovery.",
+        result:
+          "Delivered an editorial property experience showcasing 2.4M sq ft of delivered space and 96% on-time milestone transparency.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/constructionos-ai.jpg",
+          alt: "ConstructionOS AI editorial real-estate interface",
+          caption: "FIG 01 // Live project completion card & hero elevation",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "ConstructionOS AI milestone tracking matrix",
+          caption: "FIG 02 // Active project & flat inventory structure",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "ConstructionOS AI typographic specification",
+          caption: "FIG 03 // Serif editorial + tabular progress indicators",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "shubh-agency",
+      slug: "shubh-agency",
+      index: "05",
+      title: "Shubh Agency",
+      shortTitle: "SHUBH",
+      client: "Shubh Agency",
+      category: "web",
+      role: "B2B Storefront & Corporate Gifting Platform",
       year: "2025",
       maker: "Sanjeev Aluwala",
-      team: ["Yug More", "Sanjeev Aluwala", "Siddesh More"],
+      team: ["Sanjeev Aluwala", "Siddesh More"],
       summary:
-        "Visual identity, motion language, and developer documentation portal for an open-source hardware lab.",
-      metrics: "4.2x developer adoption",
-      stack: ["Brand Guidelines", "MDX", "Vite", "SVG Motion"],
-      heroImage: "/images/projects/project-03-hero.svg",
+        "B2B procurement storefront and catalog platform for Navi Mumbai welcome-kit specialists serving hospitals, hotels, and corporate teams across India.",
+      metrics: "12k+ happy clients · 500+ catalog SKUs",
+      stack: ["React", "E-Commerce UI", "WhatsApp Quotes", "SEO"],
+      liveUrl: "https://shubhagency.co.in/",
+      heroImage: "/images/projects/shubh-agency.jpg",
       story: {
         challenge:
-          "Solis had strong open-source firmware adoption but lacked a recognizable visual system to anchor hardware releases and technical docs.",
+          "Institutional buyers across healthcare and hospitality needed fast discovery across 500+ customizable welcome kits and bulk essentials.",
         approach:
-          "We designed a blueprint-inspired identity built around electric cobalt accents, dot-matrix numerals, and copy-pasteable hardware schematics.",
+          "We built a high-contrast dark-and-gold storefront with sector categorization, instant WhatsApp ordering, and social proof counters.",
         result:
-          "Documentation engagement quadrupled within two quarters and partner SDK contributions increased 4.2x.",
+          "Streamlined bulk quotation workflows for hospitals, hotels, and corporate gifting teams nationwide.",
       },
       gallery: [
         {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Gamma identity telemetry emblem",
-          caption: "FIG 01 // Brand geometry & signal bars",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Gamma developer portal grid",
-          caption: "FIG 02 // Interactive API & firmware index",
+          src: "/images/projects/shubh-agency.jpg",
+          alt: "Shubh Agency welcome kit storefront homepage",
+          caption: "FIG 01 // Storefront hero & direct WhatsApp quote CTA",
           span: "wide",
         },
         {
           src: "/images/projects/gallery-ui.svg",
-          alt: "Project Gamma cream documentation layout",
-          caption: "FIG 03 // High-contrast reading surface",
+          alt: "Shubh Agency category and SKU cards",
+          caption: "FIG 02 // Hospital, hotel, and corporate kit taxonomy",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-metrics.svg",
+          alt: "Shubh Agency client volume telemetry",
+          caption: "FIG 03 // National delivery & client trust metrics",
           span: "full",
         },
       ],
     },
     {
-      id: "project-delta",
-      slug: "project-delta",
-      index: "04",
-      title: "Project Delta",
-      client: "Client Kestrel",
-      category: "dev",
-      role: "Frontend Architecture & Virtualization",
-      year: "2025",
-      maker: "Sangram Ghorpade",
-      team: ["Sanjeev Aluwala", "Sangram Ghorpade"],
+      id: "novu-studio",
+      slug: "novu-studio",
+      index: "06",
+      title: "NOVU Studio",
+      shortTitle: "NOVU",
+      client: "NOVU Studio",
+      category: "brand",
+      role: "Editorial Fashion Identity & Lookbook Web",
+      year: "2026",
+      maker: "Yug More",
+      team: ["Yug More", "Siddesh More"],
       summary:
-        "Real-time financial research workbench with keyboard-first navigation and tokenized dark/light themes.",
-      metrics: "60fps table virtualization",
-      stack: ["React 18", "TypeScript", "TanStack Virtual", "Web Workers"],
-      heroImage: "/images/projects/project-04-hero.svg",
+        "Minimalist editorial apparel identity and Autumn/Winter collection showcase designed in India with restrained typography and tactile lookbook pacing.",
+      metrics: "Editorial lookbook & studio inquiry",
+      stack: ["Brand Direction", "Editorial Grid", "React", "Vercel"],
+      liveUrl: "https://demo-cloth.vercel.app/",
+      heroImage: "/images/projects/novu-studio.jpg",
       story: {
         challenge:
-          "Analysts queried 50,000+ instrument rows per workspace, causing main-thread stalls during rapid keyboard filtering and sorting.",
+          "NOVU needed an unhurried digital flagship capable of presenting tailored silhouettes without noisy e-commerce clutter.",
         approach:
-          "We moved index filtering into a dedicated Web Worker and built a virtualized grid with deterministic cell heights and zero-alloc updates.",
+          "We paired full-bleed lookbook photography with warm alabaster surfaces, serif headlines, and clean numbered piece indexes.",
         result:
-          "Sustained 60fps scrolling on large datasets and eliminated input lag across all analyst keyboard shortcuts.",
+          "Created an elevated fashion house presence supporting direct private client styling and wholesale studio inquiries.",
       },
       gallery: [
         {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Delta virtualized matrix workbench",
-          caption: "FIG 01 // Multi-column research grid",
+          src: "/images/projects/novu-studio.jpg",
+          alt: "NOVU Studio Autumn Winter editorial lookbook",
+          caption: "FIG 01 // Asymmetric lookbook split & typographic lead",
           span: "wide",
         },
         {
-          src: "/images/projects/gallery-ui.svg",
-          alt: "Project Delta light theme report drawer",
-          caption: "FIG 02 // Dual-surface export panel",
+          src: "/images/projects/gallery-type.svg",
+          alt: "NOVU Studio editorial typography pairing",
+          caption: "FIG 02 // Seasonal numbering & garment pricing hierarchy",
           span: "narrow",
         },
         {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Delta frame-time distribution",
-          caption: "FIG 03 // Sub-16ms frame budget telemetry",
+          src: "/images/projects/gallery-ui.svg",
+          alt: "NOVU Studio collection grid layout",
+          caption: "FIG 03 // Minimal inquiry & lookbook navigation",
           span: "full",
         },
       ],
     },
     {
-      id: "project-epsilon",
-      slug: "project-epsilon",
-      index: "05",
-      title: "Project Epsilon",
-      client: "Client Vesper",
-      category: "web",
-      role: "Editorial Web & Scroll Choreography",
+      id: "medical-practice",
+      slug: "medical-practice",
+      index: "07",
+      title: "Medical Practice System",
+      shortTitle: "CLINIC",
+      client: "Clinical Care Concept",
+      category: "design",
+      role: "Patient-First Physician & Clinic Web System",
+      year: "2026",
+      maker: "Yug More",
+      team: ["Yug More", "Sanjeev Aluwala"],
+      summary:
+        "Patient-first clinical web architecture centered on calm appointment requests, verified medical credentials, condition explainers, and hospital schedules.",
+      metrics: "Verification-first clinic template",
+      stack: ["Design System", "React", "Accessible UI", "Vercel"],
+      liveUrl: "https://demo-dr-two.vercel.app/",
+      heroImage: "/images/projects/medical-practice.jpg",
+      story: {
+        challenge:
+          "Independent physicians and specialty clinics often rely on cluttered directories that obscure clinical clarity and consultation availability.",
+        approach:
+          "We created a serene cream-and-teal editorial layout featuring structured condition explainers, verified qualification slots, and multi-hospital routing.",
+        result:
+          "Established an adaptable clinical web foundation ready for rapid onboarding across general medicine and specialty consultants.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/medical-practice.jpg",
+          alt: "Medical practice template homepage interface",
+          caption: "FIG 01 // Calm clinical hero & appointment booking card",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Medical specialties and consultation locations",
+          caption: "FIG 02 // Specialty index & hospital schedule cards",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-type.svg",
+          alt: "Accessible patient typography system",
+          caption: "FIG 03 // High-readability clinical copy hierarchy",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "yogis-wellness",
+      slug: "yogis-wellness",
+      index: "08",
+      title: "Yogis Wellness",
+      shortTitle: "YOGIS",
+      client: "Yogesh Shashikant Sawant",
+      category: "brand",
+      role: "Holistic Wellness Identity & Booking Portfolio",
       year: "2025",
-      maker: "Abhishek Yadav",
+      maker: "Siddesh More",
       team: ["Abhishek Yadav", "Yug More", "Siddesh More"],
       summary:
-        "Spatial storytelling microsite combining choreographed scroll transitions with sub-second static delivery.",
-      metrics: "99 Lighthouse performance",
-      stack: ["React", "Framer Motion", "Vite", "Self-hosted Fonts"],
-      heroImage: "/images/projects/project-05-hero.svg",
+        "Holistic practitioner portfolio uniting 23+ years across Ayurveda, Panchakarma, Yoga Therapy, and Reiki at iconic Indian lineages and Maldives resorts.",
+      metrics: "23+ yrs practice · 5+ Maldives resorts",
+      stack: ["Brand Identity", "React", "Editorial Web", "WhatsApp CTA"],
+      liveUrl: "https://yogis-wellness-portfolio.vercel.app/",
+      heroImage: "/images/projects/yogis-wellness.jpg",
       story: {
         challenge:
-          "Vesper wanted a launch film experience for a spatial audio release without shipping heavy video payloads on cellular connections.",
+          "Luxury resort guests and private wellness clients needed a refined narrative connecting two decades of clinical lineage with direct consultation booking.",
         approach:
-          "We replaced multi-megabyte video loops with layered CSS radial lighting, compositor-only motion curves, and lightweight SVG vector waves.",
+          "We framed personal biography, six core therapeutic disciplines, treatments, and mentor heritage inside a serene editorial portfolio with one-tap consultation inquiry.",
         result:
-          "Achieved 99 Lighthouse Performance on mobile while doubling average time-on-page compared to their prior release.",
+          "Elevated practitioner credibility across international hospitality and private holistic wellness consultations.",
       },
       gallery: [
         {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Epsilon acoustic wave diagram",
-          caption: "FIG 01 // Harmonic motion curve mapping",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Epsilon editorial chapter opener",
-          caption: "FIG 02 // Cream chapter & release notes",
+          src: "/images/projects/yogis-wellness.jpg",
+          alt: "Yogis Wellness by Yogesh Shashikant Sawant hero",
+          caption: "FIG 01 // Editorial biography, portrait & lineage stats",
           span: "wide",
         },
         {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Epsilon audio spec breakdown",
-          caption: "FIG 03 // Spatial channel routing spec",
-          span: "full",
-        },
-      ],
-    },
-    {
-      id: "project-zeta",
-      slug: "project-zeta",
-      index: "06",
-      title: "Project Zeta",
-      client: "Client Halcyon",
-      category: "design",
-      role: "AI Evaluation UI & Design System",
-      year: "2026",
-      maker: "Siddesh More",
-      team: ["Sangram Ghorpade", "Siddesh More"],
-      summary:
-        "Structured prompt-evaluation studio and audit-log interface for enterprise compliance workflows.",
-      metrics: "2.8x faster review cycles",
-      stack: ["Design System", "React", "TypeScript", "Diff Engine"],
-      heroImage: "/images/projects/project-06-hero.svg",
-      story: {
-        challenge:
-          "Compliance teams reviewed hundreds of model outputs daily inside plain JSON dumps with no visual diffing or provenance markers.",
-        approach:
-          "We created a ruled side-by-side comparison grid highlighting citations, confidence thresholds, and keyboard-triaged approval states.",
-        result:
-          "Audit throughput improved 2.8x while cutting reviewer misclassifications during quarterly SOC2 checks.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-ui.svg",
-          alt: "Project Zeta structured audit diff panel",
-          caption: "FIG 01 // Side-by-side citation diffing",
-          span: "wide",
-        },
-        {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Zeta pass-rate telemetry",
-          caption: "FIG 02 // Regression run scoring",
-          span: "narrow",
-        },
-        {
           src: "/images/projects/gallery-type.svg",
-          alt: "Project Zeta mono log typography",
-          caption: "FIG 03 // Audit log readability spec",
-          span: "full",
-        },
-      ],
-    },
-    {
-      id: "project-eta",
-      slug: "project-eta",
-      index: "07",
-      title: "Project Eta",
-      client: "Client Boreal",
-      category: "brand",
-      role: "Technical Identity & Web Flagship",
-      year: "2025",
-      maker: "Yug More",
-      team: ["Abhishek Yadav", "Yug More"],
-      summary:
-        "Architectural visual identity and investor portal for an autonomous grid-storage infrastructure company.",
-      metrics: "3.4x inbound enterprise demos",
-      stack: ["Identity System", "React", "Tailwind v4", "SVG Art"],
-      heroImage: "/images/projects/project-07-hero.svg",
-      story: {
-        challenge:
-          "Boreal was transitioning from research spin-out to commercial utility contracts and needed an authoritative digital presence.",
-        approach:
-          "We anchored the brand in structural elevation diagrams, disciplined cream white-space, and live substation capacity readouts.",
-        result:
-          "Qualified enterprise demo requests grew 3.4x within 60 days of the Series A announcement.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Eta grid storage brand book",
-          caption: "FIG 01 // Elevation grid & mono wordmark",
-          span: "wide",
-        },
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Eta capacity readout screen",
-          caption: "FIG 02 // Substation telemetry overview",
+          alt: "Ayurveda and Yoga Therapy treatment taxonomy",
+          caption: "FIG 02 // Treatment menu & timeline typography",
           span: "narrow",
         },
         {
           src: "/images/projects/gallery-ui.svg",
-          alt: "Project Eta partner dossier layout",
-          caption: "FIG 03 // Technical spec sheet template",
+          alt: "Consultation booking and WhatsApp inquiry bar",
+          caption: "FIG 03 // Multi-channel consultation booking flow",
           span: "full",
         },
       ],
     },
     {
-      id: "project-theta",
-      slug: "project-theta",
-      index: "08",
-      title: "Project Theta",
-      client: "Client Vector",
+      id: "saffron-multicon",
+      slug: "saffron-multicon",
+      index: "09",
+      title: "Saffron Multicon",
+      shortTitle: "SAFFRON",
+      client: "Saffron Multicon",
       category: "dev",
-      role: "Design-to-Code Token Pipeline",
+      role: "Consultancy Portal & Asset Directory",
+      year: "2025",
+      maker: "Sangram Ghorpade",
+      team: ["Abhishek Yadav", "Sangram Ghorpade"],
+      summary:
+        "Corporate consultancy platform organizing plant and machinery valuation, business valuation, insolvency, engineering feasibility, and auction asset listings.",
+      metrics: "Multi-practice corporate portal",
+      stack: ["Web Architecture", "CMS", "Asset Catalog", "SEO"],
+      liveUrl: "https://saffronmulticon.com/",
+      heroImage: "/images/projects/saffron-multicon.jpg",
+      story: {
+        challenge:
+          "Corporate lenders and insolvency professionals needed clean navigation across technical valuation verticals, knowledge resources, and active auction assets.",
+        approach:
+          "We structured multi-service consultancy pages around dedicated practice hubs, transparent documentation workflows, and auction asset discovery.",
+        result:
+          "Unified institutional advisory credentials and auction asset listings into one navigable corporate web portal.",
+      },
+      gallery: [
+        {
+          src: "/images/projects/saffron-multicon.jpg",
+          alt: "Saffron Multicon corporate consultancy homepage",
+          caption: "FIG 01 // Corporate hero & multi-practice navigation",
+          span: "wide",
+        },
+        {
+          src: "/images/projects/gallery-system.svg",
+          alt: "Valuation and insolvency practice structure",
+          caption: "FIG 02 // Plant, machinery & business valuation hubs",
+          span: "narrow",
+        },
+        {
+          src: "/images/projects/gallery-ui.svg",
+          alt: "Knowledge bank and auction asset index",
+          caption: "FIG 03 // Documented asset & knowledge directory",
+          span: "full",
+        },
+      ],
+    },
+    {
+      id: "trustedge-imf",
+      slug: "trustedge-imf",
+      index: "10",
+      title: "TrustEdge Insurance",
+      shortTitle: "TRUST",
+      client: "TrustEdge Insurance Marketing LLP",
+      category: "dev",
+      role: "Insurance Advisory Platform & Quote Funnel",
       year: "2026",
       maker: "Sanjeev Aluwala",
       team: ["Sanjeev Aluwala", "Sangram Ghorpade", "Siddesh More"],
       summary:
-        "Automated multi-theme CSS token compiler and live visual regression playground for distributed product teams.",
-      metrics: "100% token parity",
-      stack: ["TypeScript", "Style Dictionary", "Tailwind v4", "Vite"],
-      heroImage: "/images/projects/project-08-hero.svg",
+        "High-trust insurance advisory flagship covering motor, health, family, business, and liability policies backed by a guided 4-step quote funnel.",
+      metrics: "98% claim success · 10k+ clients",
+      stack: ["React", "Lead Funnel", "WhatsApp Quotes", "Responsive UI"],
+      liveUrl: "https://trustedgeimf.in/",
+      heroImage: "/images/projects/trustedge-imf.jpg",
       story: {
         challenge:
-          "Vector maintained separate dark console and cream editorial surfaces whose spacing and border tokens frequently drifted out of sync.",
+          "Policy buyers in Navi Mumbai wanted fast transparent comparisons across 10+ insurers without opaque brokerage jargon.",
         approach:
-          "We built a single-source token compiler emitting Tailwind v4 @theme definitions alongside an interactive side-by-side preview matrix.",
+          "We built a trust-forward homepage highlighting 22 years of claims support, categorized insurance verticals, and a four-step quote flow.",
         result:
-          "Eliminated manual CSS overrides and guaranteed strict visual parity across four customer-facing applications.",
+          "Simplified policy discovery across vehicle, health, and commercial coverage with instant quote and WhatsApp advisor routing.",
       },
       gallery: [
         {
-          src: "/images/projects/gallery-ui.svg",
-          alt: "Project Theta dual light and dark surface preview",
-          caption: "FIG 01 // Cream vs. deep navy parity matrix",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Theta compiler architecture",
-          caption: "FIG 02 // Automated @theme token pipeline",
-          span: "wide",
-        },
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Theta type scale verification",
-          caption: "FIG 03 // Cross-surface contrast assertions",
-          span: "full",
-        },
-      ],
-    },
-    {
-      id: "project-iota",
-      slug: "project-iota",
-      index: "09",
-      title: "Project Iota",
-      client: "Client Stratum",
-      category: "web",
-      role: "Marketing Platform & Case Archive",
-      year: "2024",
-      maker: "Abhishek Yadav",
-      team: ["Abhishek Yadav", "Sanjeev Aluwala"],
-      summary:
-        "Modular B2B marketing platform with instant URL-synced filtering and static edge caching.",
-      metrics: "0.8s global TTFB",
-      stack: ["React Router", "TypeScript", "Vite", "Edge CDN"],
-      heroImage: "/images/projects/project-09-hero.svg",
-      story: {
-        challenge:
-          "Stratum's previous CMS-heavy site suffered slow page transitions and broken shareable filter URLs for regional sales teams.",
-        approach:
-          "We re-architected the archive as a typed static bundle with URL query-param state, accessible filter chips, and crisp layout transitions.",
-        result:
-          "Global TTFB dropped below 0.8s and regional teams gained shareable, deep-linked solution views.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Iota isometric layered routing",
-          caption: "FIG 01 // Layered archive filtering views",
+          src: "/images/projects/trustedge-imf.jpg",
+          alt: "TrustEdge Insurance homepage hero & trust metrics",
+          caption: "FIG 01 // Insurance advisor hero & 22-year trust strip",
           span: "wide",
         },
         {
           src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Iota edge latency distribution",
-          caption: "FIG 02 // Edge cache hit telemetry",
+          alt: "TrustEdge 98% claim success & partner telemetry",
+          caption: "FIG 02 // Claim rate & insurer partner credibility",
           span: "narrow",
         },
         {
           src: "/images/projects/gallery-ui.svg",
-          alt: "Project Iota regional solution cards",
-          caption: "FIG 03 // Shareable query-synced cards",
-          span: "full",
-        },
-      ],
-    },
-    {
-      id: "project-kappa",
-      slug: "project-kappa",
-      index: "10",
-      title: "Project Kappa",
-      client: "Client Helix",
-      category: "design",
-      role: "Instrument UI & Accessibility Audit",
-      year: "2025",
-      maker: "Sangram Ghorpade",
-      team: ["Yug More", "Sangram Ghorpade", "Siddesh More"],
-      summary:
-        "High-contrast lab telemetry interface engineered for WCAG AA compliance under low-light laboratory conditions.",
-      metrics: "Zero a11y audit defects",
-      stack: ["WCAG 2.2 AA", "Figma", "React", "Reduced Motion"],
-      heroImage: "/images/projects/project-10-hero.svg",
-      story: {
-        challenge:
-          "Benchtop lab operators struggled with low-contrast gray text and hover-only tooltips on touch-enabled diagnostic displays.",
-        approach:
-          "We rebuilt the palette around deep navy and crisp cobalt accents, enlarged hit targets, and surfaced focus/touch metadata natively.",
-        result:
-          "Passed third-party WCAG 2.2 AA certification with zero critical findings and reduced operator input errors.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Kappa contrast and node layout",
-          caption: "FIG 01 // Diagnostic crosshair alignment",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Kappa legible tabular readout",
-          caption: "FIG 02 // Low-light typographic scale",
-          span: "wide",
-        },
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Kappa touch target specification",
-          caption: "FIG 03 // Keyboard & touch state matrix",
-          span: "full",
-        },
-      ],
-    },
-    {
-      id: "project-lambda",
-      slug: "project-lambda",
-      index: "11",
-      title: "Project Lambda",
-      client: "Client Cobalt",
-      category: "dev",
-      role: "Interactive Pipeline Builder",
-      year: "2026",
-      maker: "Siddesh More",
-      team: ["Abhishek Yadav", "Sanjeev Aluwala", "Siddesh More"],
-      summary:
-        "Visual CI/CD workflow inspector with live node diagnostics and zero-runtime-overhead SVG connectors.",
-      metrics: "52% faster incident triage",
-      stack: ["React 18", "TypeScript", "SVG", "State Machines"],
-      heroImage: "/images/projects/project-11-hero.svg",
-      story: {
-        challenge:
-          "Engineering teams could not trace failing build stages quickly inside nested log streams during release freezes.",
-        approach:
-          "We designed a deterministic stage-by-stage box stepper paired with instant log anchors and keyboard step traversal.",
-        result:
-          "Cut average deployment failure triage by 52% across 140 weekly active engineers.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Lambda horizontal pipeline stages",
-          caption: "FIG 01 // Step-by-step build stage nodes",
-          span: "wide",
-        },
-        {
-          src: "/images/projects/gallery-ui.svg",
-          alt: "Project Lambda diagnostic summary card",
-          caption: "FIG 02 // Clean incident report layout",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-metrics.svg",
-          alt: "Project Lambda triage speed improvement",
-          caption: "FIG 03 // Release pipeline recovery metrics",
-          span: "full",
-        },
-      ],
-    },
-    {
-      id: "project-mu",
-      slug: "project-mu",
-      index: "12",
-      title: "Project Mu",
-      client: "Client Monograph",
-      category: "brand",
-      role: "Editorial Brand & Publication System",
-      year: "2024",
-      maker: "Yug More",
-      team: ["Yug More", "Siddesh More"],
-      summary:
-        "Digital monograph identity, grid-driven reading system, and archival index for an architectural research press.",
-      metrics: "68% higher issue retention",
-      stack: ["Editorial Grid", "Unbounded", "Inter", "Static Archive"],
-      heroImage: "/images/projects/project-12-hero.svg",
-      story: {
-        challenge:
-          "Monograph's quarterly essays lived inside static PDFs that broke completely on mobile viewports and lacked searchable citations.",
-        approach:
-          "We translated their Swiss print grid to the web using warm cream reading surfaces, numbered footnotes, and cross-linked index cards.",
-        result:
-          "Reader completion through full long-form essays jumped 68%, turning archival issues into their top referral channel.",
-      },
-      gallery: [
-        {
-          src: "/images/projects/gallery-type.svg",
-          alt: "Project Mu Swiss editorial layout",
-          caption: "FIG 01 // Long-form essay typographic grid",
-          span: "wide",
-        },
-        {
-          src: "/images/projects/gallery-ui.svg",
-          alt: "Project Mu archival issue index",
-          caption: "FIG 02 // Cross-referenced citation cards",
-          span: "narrow",
-        },
-        {
-          src: "/images/projects/gallery-system.svg",
-          alt: "Project Mu dark cover showcase",
-          caption: "FIG 03 // Quarterly release cover system",
+          alt: "4-step insurance quote workflow",
+          caption: "FIG 03 // Guided vehicle & health policy quote flow",
           span: "full",
         },
       ],
@@ -1037,7 +949,7 @@ export const SITE_CONTENT = {
       focus: "Architecture, WebGL, Design Systems",
       bio: "Leads technical architecture and interactive systems across client flagships. Spends equal time profiling rendering pipelines, tuning motion curves, and writing production React.",
       skills: ["React 18", "TypeScript", "WebGL", "Motion Systems", "Edge Perf"],
-      selectedProjectSlugs: ["project-alpha", "project-epsilon", "project-iota"],
+      selectedProjectSlugs: ["jay-engineers", "abhishek-portfolio", "yogis-wellness"],
       initials: "AY",
       portraitSeed: "a",
       socials: [
@@ -1055,7 +967,7 @@ export const SITE_CONTENT = {
       focus: "Editorial Grids, Brand Systems, Motion",
       bio: "Directs visual identity, typographic hierarchy, and Swiss-inspired grid systems. Turns dense technical capabilities into calm, memorable editorial narratives.",
       skills: ["Art Direction", "Typography", "Brand Systems", "Figma Tokens"],
-      selectedProjectSlugs: ["project-beta", "project-gamma", "project-eta"],
+      selectedProjectSlugs: ["novu-studio", "medical-practice", "zelvia-health"],
       initials: "YM",
       portraitSeed: "b",
       socials: [
@@ -1072,7 +984,7 @@ export const SITE_CONTENT = {
       focus: "Performance, Accessibility, React",
       bio: "Architects accessible component libraries, tokenized CSS pipelines, and ultra-fast static builds. Obsesses over keyboard ergonomics and zero-layout-shift interfaces.",
       skills: ["React", "Accessibility", "Tailwind v4", "Vite", "State Machines"],
-      selectedProjectSlugs: ["project-delta", "project-theta", "project-lambda"],
+      selectedProjectSlugs: ["zelvia-health", "shubh-agency", "trustedge-imf"],
       initials: "SA",
       portraitSeed: "c",
       socials: [
@@ -1089,7 +1001,7 @@ export const SITE_CONTENT = {
       focus: "Interactive Prototypes, LLM Tooling",
       bio: "Bridges interface prototyping and applied LLM workflows for developer and compliance products. Focuses on structured output UIs, diff viewers, and evaluation tools.",
       skills: ["Design Engineering", "AI Interfaces", "Prototyping", "Data Grids"],
-      selectedProjectSlugs: ["project-zeta", "project-kappa", "project-beta"],
+      selectedProjectSlugs: ["constructionos-ai", "saffron-multicon", "abhishek-portfolio"],
       initials: "SG",
       portraitSeed: "d",
       socials: [
@@ -1106,7 +1018,7 @@ export const SITE_CONTENT = {
       focus: "Design Systems, Micro-interactions, Docs",
       bio: "Shapes interactive product systems, documentation portals, and tactile micro-interactions. Ensures visual rhythm and reduced-motion discipline hold up across every viewport.",
       skills: ["Design Systems", "Motion", "Product UI", "SVG Craft", "Docs UX"],
-      selectedProjectSlugs: ["project-gamma", "project-epsilon", "project-mu"],
+      selectedProjectSlugs: ["yogis-wellness", "novu-studio", "zelvia-health"],
       initials: "SM",
       portraitSeed: "e",
       socials: [
@@ -1125,7 +1037,7 @@ export const SITE_CONTENT = {
     matrixTitleLight: "Who Made",
     matrixTitleBold: "What",
     matrixNote:
-      "Cross-functional pairing across all twelve shipped projects. Scroll horizontally on smaller viewports.",
+      "Cross-functional pairing across all ten shipped projects. Scroll horizontally on smaller viewports.",
   },
   studioPage: {
     eyebrow: "studio",
@@ -1205,7 +1117,7 @@ export const SITE_CONTENT = {
         {
           year: "2026",
           quarter: "Q1 // PRESENT",
-          title: "Twelve flagship case studies & open system tooling",
+          title: "Ten flagship launches & open system tooling",
           description:
             "Partnering with select hardware labs, research teams, and software startups on Q2–Q3 product and brand releases.",
         },
@@ -1285,10 +1197,11 @@ export const SITE_CONTENT = {
       "Tell us what you are building, your target launch window, and where your product needs design or engineering depth.",
     projectTypes: [
       "Web Platform",
+      "WebSite Re Design",
       "Design System",
       "Brand Identity",
-      "Frontend Engineering",
-      "AI Product / Tooling",
+      // "Frontend Engineering",
+      // "AI Product / Tooling",
     ],
     budgets: [
       "$10k – $25k",
